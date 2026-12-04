@@ -137,6 +137,7 @@
       this.container = container;
       this.cubies = [];
       this.isAnimating = false;
+      this.animToken = 0;
       this.moveDuration = 280; // ms per move
 
       this._initScene();
@@ -182,27 +183,38 @@
     }
 
     _buildCubies() {
-      // Clear existing
+      // Clear existing cubies from whichever parent they are in (cubeRoot or pivot)
       for (const c of this.cubies) {
-        this.cubeRoot.remove(c);
+        if (c.parent) c.parent.remove(c);
       }
+      while (this.pivot.children.length > 0) {
+        this.pivot.remove(this.pivot.children[0]);
+      }
+      this.pivot.rotation.set(0, 0, 0);
+      this.pivot.quaternion.identity();
       this.cubies = [];
 
-      const bodyGeo = new THREE.BoxGeometry(0.95, 0.95, 0.95);
-      const bodyMat = new THREE.MeshStandardMaterial({
-        color: CORE_COLOR,
-        roughness: 0.45,
-        metalness: 0.05,
-      });
-      const stickerGeo = createRoundedStickerGeometry(0.82, 0.08);
-
-      const stickerMats = {};
-      for (const [face, hex] of Object.entries(FACE_COLORS)) {
-        stickerMats[face] = new THREE.MeshBasicMaterial({
-          color: hex,
-          side: THREE.FrontSide,
-        });
+      if (!this._sharedAssets) {
+        const stickerMats = {};
+        for (const [face, hex] of Object.entries(FACE_COLORS)) {
+          stickerMats[face] = new THREE.MeshBasicMaterial({
+            color: hex,
+            side: THREE.FrontSide,
+          });
+        }
+        this._sharedAssets = {
+          bodyGeo: new THREE.BoxGeometry(0.95, 0.95, 0.95),
+          bodyMat: new THREE.MeshStandardMaterial({
+            color: CORE_COLOR,
+            roughness: 0.45,
+            metalness: 0.05,
+          }),
+          stickerGeo: createRoundedStickerGeometry(0.82, 0.08),
+          stickerMats,
+        };
       }
+
+      const { bodyGeo, bodyMat, stickerGeo, stickerMats } = this._sharedAssets;
 
       const offset = 0.478;
       for (let x = -1; x <= 1; x++) {
@@ -326,8 +338,10 @@
     }
 
     resetSolved() {
+      this.animToken++;
       this.isAnimating = false;
       this.pivot.rotation.set(0, 0, 0);
+      this.pivot.quaternion.identity();
       this._buildCubies();
     }
 
@@ -359,6 +373,7 @@
           return;
         }
 
+        const myToken = ++this.animToken;
         this.isAnimating = true;
         const activeCubies = this.cubies.filter(c => spec.filter(c.userData.gridPos));
 
@@ -373,12 +388,8 @@
         const duration = this.moveDuration;
 
         const step = (now) => {
-          if (!this.isAnimating) {
-            // Cancelled mid-animation
-            for (const c of activeCubies) {
-              this.pivot.remove(c);
-              this.cubeRoot.add(c);
-            }
+          if (myToken !== this.animToken || !this.isAnimating) {
+            // Cancelled mid-animation (resetSolved already rebuilt fresh cubies)
             resolve();
             return;
           }
