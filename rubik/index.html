@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rubik 3x3 — Mô phỏng & Công thức (D = Trắng)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuBtn" class="icon-btn" title="Menu (Thêm công thức F2L, OLL, PLL)" aria-label="Mở menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <div class="brand">
+        <span class="brand-title">Rubik 3x3</span>
+        <span class="brand-badge" title="Mặt đáy D là màu Trắng">D: Trắng</span>
+      </div>
+    </div>
+
+    <nav class="main-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="simulator" role="tab" aria-selected="true">Mô phỏng 3D</button>
+      <button class="tab-btn" data-tab="formulas" role="tab" aria-selected="false">Công thức</button>
+    </nav>
+  </header>
+
+  <!-- Slide-out Hamburger Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Menu</h2>
+      <button id="closeDrawerBtn" class="icon-btn" aria-label="Đóng menu">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <div class="drawer-section-title">Quản lý công thức</div>
+        <button class="drawer-action" data-add-cat="F2L">
+          <span class="action-dot dot-f2l"></span>
+          <span>Thêm công thức F2L</span>
+        </button>
+        <button class="drawer-action" data-add-cat="OLL">
+          <span class="action-dot dot-oll"></span>
+          <span>Thêm công thức OLL</span>
+        </button>
+        <button class="drawer-action" data-add-cat="PLL">
+          <span class="action-dot dot-pll"></span>
+          <span>Thêm công thức PLL</span>
+        </button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-title">Xem nhanh bảng công thức</div>
+        <button class="drawer-action" data-goto-cat="OLL">
+          <span>Danh sách OLL (57+)</span>
+        </button>
+        <button class="drawer-action" data-goto-cat="PLL">
+          <span>Danh sách PLL (21+)</span>
+        </button>
+        <button class="drawer-action" data-goto-cat="F2L">
+          <span>Danh sách F2L (41+)</span>
+        </button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-title">Quy ước màu & thao tác</div>
+        <div class="color-legend">
+          <div><span class="swatch" style="background:#f8fafc"></span> D: Trắng (Đáy)</div>
+          <div><span class="swatch" style="background:#facc15"></span> U: Vàng (Đỉnh)</div>
+          <div><span class="swatch" style="background:#22c55e"></span> F: Xanh lá (Trước)</div>
+          <div><span class="swatch" style="background:#2563eb"></span> B: Xanh dương (Sau)</div>
+          <div><span class="swatch" style="background:#ef4444"></span> R: Đỏ (Phải)</div>
+          <div><span class="swatch" style="background:#f97316"></span> L: Cam (Trái)</div>
+        </div>
+        <p class="drawer-hint">
+          • Kéo chuột tự do để xoay Rubik 360° mọi hướng.<br />
+          • Cuộn chuột để phóng to / thu nhỏ.<br />
+          • Công thức thêm mới được lưu tự động trên trình duyệt.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- TAB 1: 3D SIMULATOR -->
+    <section id="tab-simulator" class="tab-panel active">
+      <div class="sim-layout">
+        <!-- 3D Viewport + Controls -->
+        <div class="sim-stage-wrap">
+          <div id="cubeViewport" class="cube-viewport">
+            <div class="viewport-overlay-top">
+              <div id="activeCaseBadge" class="active-case-badge">Chưa chọn công thức</div>
+              <div class="view-actions">
+                <button id="btnResetView" class="chip-btn" title="Đưa về góc nhìn mặc định">Reset góc nhìn</button>
+                <button id="btnViewWhite" class="chip-btn" title="Xoay nhanh để xem mặt D trắng">Xem mặt D</button>
+              </div>
+            </div>
+            <div class="viewport-hint">Kéo chuột để xoay 360° • Cuộn để zoom</div>
+          </div>
+
+          <!-- Playback & Move Bar -->
+          <div class="playback-bar">
+            <div id="algSelectorRow" class="alg-variants hidden"></div>
+            <div id="moveTokens" class="move-tokens">
+              <span class="move-empty">Chọn một công thức bên phải (hoặc từ tab Công thức) để mô phỏng</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="btn-group">
+                <button id="btnSetup" class="ctrl-btn" title="Đưa về thế cờ ngược (trước khi giải)">⏮ Setup</button>
+                <button id="btnPrev" class="ctrl-btn" title="Lùi 1 bước">◀</button>
+                <button id="btnPlayPause" class="ctrl-btn primary" title="Chạy / Tạm dừng">▶ Play</button>
+                <button id="btnNext" class="ctrl-btn" title="Tiến 1 bước">▶</button>
+                <button id="btnSolved" class="ctrl-btn" title="Đưa về trạng thái đã giải">✓ Đã giải</button>
+              </div>
+
+              <label class="speed-control">
+                <span>Tốc độ</span>
+                <input id="speedRange" type="range" min="0.5" max="2.5" step="0.25" value="1" />
+                <span id="speedLabel">1.0x</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Quick-Pick Sidebar -->
+        <aside class="sim-sidebar">
+          <div class="sidebar-tabs">
+            <button class="subtab-btn active" data-sim-cat="OLL">OLL</button>
+            <button class="subtab-btn" data-sim-cat="PLL">PLL</button>
+            <button class="subtab-btn" data-sim-cat="F2L">F2L</button>
+          </div>
+          <div class="sidebar-search">
+            <input id="simSearch" type="search" placeholder="Tìm tên hoặc công thức..." />
+          </div>
+          <div id="simList" class="sim-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: FORMULA DIRECTORY -->
+    <section id="tab-formulas" class="tab-panel">
+      <div class="formulas-container">
+        <div class="formulas-toolbar">
+          <div class="cat-pills">
+            <button class="pill-btn active" data-dir-cat="OLL">OLL <span class="count-badge" id="count-oll">0</span></button>
+            <button class="pill-btn" data-dir-cat="PLL">PLL <span class="count-badge" id="count-pll">0</span></button>
+            <button class="pill-btn" data-dir-cat="F2L">F2L <span class="count-badge" id="count-f2l">0</span></button>
+          </div>
+
+          <div class="toolbar-right">
+            <select id="dirGroupFilter" class="select-input" aria-label="Lọc theo nhóm">
+              <option value="ALL">Tất cả nhóm</option>
+            </select>
+            <input id="dirSearch" class="search-input" type="search" placeholder="Tìm theo tên, nhóm, ký hiệu..." />
+            <button id="btnOpenAddFromDir" class="ctrl-btn primary">+ Thêm mới</button>
+          </div>
+        </div>
+
+        <div id="formulasGrid" class="formulas-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Formula Modal -->
+  <div id="addModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="addModalTitle">Thêm công thức mới</h3>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Đóng">✕</button>
+      </div>
+      <form id="addFormulaForm" class="modal-body">
+        <div class="form-row">
+          <label for="fCategory">Loại công thức</label>
+          <select id="fCategory" required>
+            <option value="OLL">OLL</option>
+            <option value="PLL">PLL</option>
+            <option value="F2L">F2L</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="fName">Tên công thức</label>
+          <input id="fName" type="text" placeholder="Ví dụ: OLL 21 (H) hoặc F2L Custom #1" required />
+        </div>
+
+        <div class="form-row">
+          <label for="fGroup">Nhóm / Ghi chú (tuỳ chọn)</label>
+          <input id="fGroup" type="text" placeholder="Ví dụ: EO, Dot, 1/18, Slot phải..." />
+        </div>
+
+        <div class="form-row">
+          <label for="fAlg">Công thức (mỗi dòng 1 biến thể)</label>
+          <textarea id="fAlg" rows="3" placeholder="Ví dụ: R U R' U R U2' R'" required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="ctrl-btn">Huỷ</button>
+          <button type="submit" class="ctrl-btn primary">Lưu công thức</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/three.min.js"></script>
+  <script src="data/formulas.js"></script>
+  <script src="js/rubik3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
