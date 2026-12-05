@@ -225,41 +225,20 @@
             cubie.add(body);
 
             // Attach stickers on outer faces
-            if (y === 1) {
-              const s = new THREE.Mesh(stickerGeo, stickerMats.U);
-              s.position.y = offset;
-              s.rotation.x = -Math.PI / 2;
+            const addSticker = (face, px, py, pz, rx, ry, nx, ny, nz) => {
+              const s = new THREE.Mesh(stickerGeo, stickerMats[face]);
+              s.position.set(px, py, pz);
+              s.rotation.set(rx, ry, 0);
+              s.userData.face = face;
+              s.userData.localNormal = new THREE.Vector3(nx, ny, nz);
               cubie.add(s);
-            }
-            if (y === -1) {
-              const s = new THREE.Mesh(stickerGeo, stickerMats.D);
-              s.position.y = -offset;
-              s.rotation.x = Math.PI / 2;
-              cubie.add(s);
-            }
-            if (z === 1) {
-              const s = new THREE.Mesh(stickerGeo, stickerMats.F);
-              s.position.z = offset;
-              cubie.add(s);
-            }
-            if (z === -1) {
-              const s = new THREE.Mesh(stickerGeo, stickerMats.B);
-              s.position.z = -offset;
-              s.rotation.y = Math.PI;
-              cubie.add(s);
-            }
-            if (x === 1) {
-              const s = new THREE.Mesh(stickerGeo, stickerMats.R);
-              s.position.x = offset;
-              s.rotation.y = Math.PI / 2;
-              cubie.add(s);
-            }
-            if (x === -1) {
-              const s = new THREE.Mesh(stickerGeo, stickerMats.L);
-              s.position.x = -offset;
-              s.rotation.y = -Math.PI / 2;
-              cubie.add(s);
-            }
+            };
+            if (y === 1) addSticker('U', 0, offset, 0, -Math.PI / 2, 0, 0, 1, 0);
+            if (y === -1) addSticker('D', 0, -offset, 0, Math.PI / 2, 0, 0, -1, 0);
+            if (z === 1) addSticker('F', 0, 0, offset, 0, 0, 0, 0, 1);
+            if (z === -1) addSticker('B', 0, 0, -offset, 0, Math.PI, 0, 0, -1);
+            if (x === 1) addSticker('R', offset, 0, 0, 0, Math.PI / 2, 1, 0, 0);
+            if (x === -1) addSticker('L', -offset, 0, 0, 0, -Math.PI / 2, -1, 0, 0);
 
             cubie.position.set(x, y, z);
             cubie.userData.gridPos = new THREE.Vector3(x, y, z);
@@ -428,6 +407,52 @@
 
         requestAnimationFrame(step);
       });
+    }
+
+    getTopLayerState() {
+      const top = [
+        ['#334155', '#334155', '#334155'],
+        ['#334155', '#334155', '#334155'],
+        ['#334155', '#334155', '#334155'],
+      ];
+      const back = ['#334155', '#334155', '#334155'];
+      const front = ['#334155', '#334155', '#334155'];
+      const left = ['#334155', '#334155', '#334155'];
+      const right = ['#334155', '#334155', '#334155'];
+
+      const colorHex = {
+        U: '#facc15',
+        D: '#f8fafc',
+        F: '#22c55e',
+        B: '#2563eb',
+        R: '#ef4444',
+        L: '#f97316',
+      };
+
+      const tmpNormal = new THREE.Vector3();
+      for (const c of this.cubies) {
+        const gp = c.userData.gridPos;
+        if (gp.y !== 1) continue;
+        const colIdx = gp.x + 1; // 0..2 (L..R)
+        const rowIdx = gp.z + 1; // 0..2 (B..F)
+
+        for (const child of c.children) {
+          if (!child.userData || !child.userData.localNormal) continue;
+          tmpNormal.copy(child.userData.localNormal).applyQuaternion(c.quaternion);
+          const nx = Math.round(tmpNormal.x);
+          const ny = Math.round(tmpNormal.y);
+          const nz = Math.round(tmpNormal.z);
+          const hex = colorHex[child.userData.face] || '#334155';
+
+          if (ny === 1) top[rowIdx][colIdx] = hex;
+          else if (nz === -1 && gp.z === -1) back[colIdx] = hex;
+          else if (nz === 1 && gp.z === 1) front[colIdx] = hex;
+          else if (nx === -1 && gp.x === -1) left[rowIdx] = hex;
+          else if (nx === 1 && gp.x === 1) right[rowIdx] = hex;
+        }
+      }
+
+      return { top, back, front, left, right };
     }
 
     resize() {

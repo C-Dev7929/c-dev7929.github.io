@@ -3,12 +3,21 @@
 
   const STORAGE_KEY = 'rubik_custom_formulas_v1';
 
+  const SLOT_OPTIONS = [
+    { key: 'FR', label: 'Trước phải' },
+    { key: 'FL', label: 'Trước trái' },
+    { key: 'BR', label: 'Sau phải' },
+    { key: 'BL', label: 'Sau trái' },
+  ];
+
   // ---- State ----
   let customFormulas = loadCustomFormulas();
   let activeSimCat = 'OLL';
   let activeDirCat = 'OLL';
   let selectedFormula = null;
+  let selectedSlot = 'FR';
   let selectedAlgIndex = 0;
+  const cardSlotMap = {}; // per-card active slot in Tab 2
   let currentMoves = [];
   let currentStep = 0; // 0..currentMoves.length
   let isPlaying = false;
@@ -39,6 +48,8 @@
 
   // Simulator UI
   const activeCaseBadge = document.getElementById('activeCaseBadge');
+  const llPreview = document.getElementById('llPreview');
+  const slotSelectorRow = document.getElementById('slotSelectorRow');
   const algSelectorRow = document.getElementById('algSelectorRow');
   const moveTokensEl = document.getElementById('moveTokens');
   const btnResetView = document.getElementById('btnResetView');
@@ -208,16 +219,28 @@
     renderSimList();
   }
 
+  function getAlgsForFormula(formula, slot = 'FR') {
+    if (formula && formula.slots && formula.slots[slot] && formula.slots[slot].length) {
+      return formula.slots[slot];
+    }
+    return (formula && formula.algs) || [];
+  }
+
   // ---- Simulator Logic ----
-  function selectFormula(formula, algIdx = 0) {
+  function selectFormula(formula, algIdx = 0, slot = null) {
     pausePlayback();
     selectedFormula = formula;
-    selectedAlgIndex = algIdx;
+    selectedSlot = slot || (formula.slots ? selectedSlot : 'FR');
+    if (formula.slots && !formula.slots[selectedSlot]) selectedSlot = 'FR';
+    const algs = getAlgsForFormula(formula, selectedSlot);
+    selectedAlgIndex = Math.min(algIdx, Math.max(0, algs.length - 1));
 
-    const algStr = formula.algs[algIdx] || formula.algs[0] || '';
+    const algStr = algs[selectedAlgIndex] || algs[0] || '';
     currentMoves = window.RubikParser.parseAlgorithm(algStr);
 
-    activeCaseBadge.textContent = `${formula.category} • ${formula.name}${formula.group ? ` (${formula.group})` : ''}`;
+    const slotLabel = formula.slots ? (SLOT_OPTIONS.find(s => s.key === selectedSlot)?.label || selectedSlot) : '';
+    activeCaseBadge.textContent = `${formula.category} • ${formula.name}${slotLabel ? ` • ${slotLabel}` : (formula.group ? ` (${formula.group})` : '')}`;
+    renderSlotSelector();
     renderAlgVariants();
     setupCaseState();
     renderSimList();
@@ -231,6 +254,7 @@
     currentStep = 0;
     renderMoveTokens();
     updateControlStates();
+    renderLLPreview();
   }
 
   function setSolvedState() {
@@ -239,17 +263,73 @@
     currentStep = currentMoves.length;
     renderMoveTokens();
     updateControlStates();
+    renderLLPreview();
+  }
+
+  function renderLLPreview() {
+    if (!selectedFormula || (selectedFormula.category !== 'OLL' && selectedFormula.category !== 'PLL')) {
+      llPreview.classList.add('hidden');
+      llPreview.innerHTML = '';
+      return;
+    }
+
+    const { top, back, front, left, right } = cube.getTopLayerState();
+    llPreview.classList.remove('hidden');
+
+    const cells = [];
+    // Row 0: empty, B0, B1, B2, empty
+    cells.push('<div class="ll-empty"></div>');
+    for (let c = 0; c < 3; c++) cells.push(`<div class="ll-cell ll-side" style="background:${back[c]}"></div>`);
+    cells.push('<div class="ll-empty"></div>');
+
+    // Rows 1..3: L[r], top[r][0..2], R[r]
+    for (let r = 0; r < 3; r++) {
+      cells.push(`<div class="ll-cell ll-side" style="background:${left[r]}"></div>`);
+      for (let c = 0; c < 3; c++) {
+        cells.push(`<div class="ll-cell" style="background:${top[r][c]}"></div>`);
+      }
+      cells.push(`<div class="ll-cell ll-side" style="background:${right[r]}"></div>`);
+    }
+
+    // Row 4: empty, F0, F1, F2, empty
+    cells.push('<div class="ll-empty"></div>');
+    for (let c = 0; c < 3; c++) cells.push(`<div class="ll-cell ll-side" style="background:${front[c]}"></div>`);
+    cells.push('<div class="ll-empty"></div>');
+
+    llPreview.innerHTML = cells.join('');
+  }
+
+  function renderSlotSelector() {
+    if (!selectedFormula || !selectedFormula.slots) {
+      slotSelectorRow.classList.add('hidden');
+      slotSelectorRow.innerHTML = '';
+      return;
+    }
+    slotSelectorRow.classList.remove('hidden');
+    slotSelectorRow.innerHTML = `<span class="alg-idx" style="align-self:center;">Góc cạnh:</span>` +
+      SLOT_OPTIONS.map(opt => `
+        <button class="slot-btn ${opt.key === selectedSlot ? 'active' : ''}" data-slot-key="${opt.key}">
+          ${opt.label}
+        </button>
+      `).join('');
+
+    slotSelectorRow.querySelectorAll('.slot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectFormula(selectedFormula, 0, btn.dataset.slotKey);
+      });
+    });
   }
 
   function renderAlgVariants() {
-    if (!selectedFormula || selectedFormula.algs.length <= 1) {
+    const algs = getAlgsForFormula(selectedFormula, selectedSlot);
+    if (!selectedFormula || algs.length <= 1) {
       algSelectorRow.classList.add('hidden');
       algSelectorRow.innerHTML = '';
       return;
     }
     algSelectorRow.classList.remove('hidden');
-    algSelectorRow.innerHTML = `<span class="alg-idx" style="align-self:center;">Chọn cách (${selectedFormula.algs.length}):</span>` +
-      selectedFormula.algs
+    algSelectorRow.innerHTML = `<span class="alg-idx" style="align-self:center;">Chọn cách (${algs.length}):</span>` +
+      algs
         .map((alg, idx) => `
           <button class="variant-btn ${idx === selectedAlgIndex ? 'active' : ''}" data-var-idx="${idx}" title="${escapeHtml(alg)}">
             Cách ${idx + 1}
@@ -259,7 +339,7 @@
 
     algSelectorRow.querySelectorAll('.variant-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        selectFormula(selectedFormula, parseInt(btn.dataset.varIdx, 10));
+        selectFormula(selectedFormula, parseInt(btn.dataset.varIdx, 10), selectedSlot);
       });
     });
   }
@@ -299,6 +379,7 @@
     await cube.animateMove(move);
     renderMoveTokens();
     updateControlStates();
+    renderLLPreview();
   }
 
   async function stepBackward() {
@@ -310,6 +391,7 @@
     await cube.animateMove(inv);
     renderMoveTokens();
     updateControlStates();
+    renderLLPreview();
   }
 
   async function startPlayback() {
@@ -329,6 +411,7 @@
       if (!isPlaying || myToken !== playLoopToken) break;
       currentStep++;
       renderMoveTokens();
+      renderLLPreview();
     }
 
     if (myToken === playLoopToken) {
@@ -446,26 +529,54 @@
       return;
     }
 
+    function renderCardAlgsHtml(item, slot) {
+      const algs = getAlgsForFormula(item, slot);
+      return algs.map((a, idx) => {
+        const isRotless = item.category === 'F2L' && !/[xyz]/.test(a);
+        return `
+          <div class="alg-line">
+            <div class="alg-line-text"><span class="alg-idx">${idx + 1}.</span>${escapeHtml(a)}${isRotless ? '<span class="rot-badge">Không đảo</span>' : ''}</div>
+            <button class="btn-alg-play" data-sim-id="${item.id}" data-alg-idx="${idx}" title="Mô phỏng cách ${idx + 1}">▶</button>
+          </div>
+        `;
+      }).join('');
+    }
+
     formulasGrid.innerHTML = list
-      .map(item => `
-        <article class="formula-card">
-          <div>
-            <div class="card-head">
+      .map(item => {
+        const activeSlot = item.slots ? (cardSlotMap[item.id] || 'FR') : 'FR';
+        const algs = getAlgsForFormula(item, activeSlot);
+        let diagramHtml = '';
+        const primaryAlg = algs[0] || '';
+        if (window.RubikDiagrams && primaryAlg) {
+          if (item.category === 'OLL') diagramHtml = window.RubikDiagrams.renderOLLSvg(primaryAlg);
+          else if (item.category === 'PLL') diagramHtml = window.RubikDiagrams.renderPLLSvg(primaryAlg);
+        }
+        const slotsHtml = item.slots ? `
+          <div class="card-slots" data-card-id="${item.id}">
+            ${SLOT_OPTIONS.map(opt => `
+              <button class="slot-btn ${opt.key === activeSlot ? 'active' : ''}" data-slot-key="${opt.key}">${opt.label}</button>
+            `).join('')}
+          </div>
+        ` : '';
+        return `
+        <article class="formula-card" data-card-id="${item.id}">
+          <div class="card-top-row">
+            <div class="card-meta">
               <div class="card-title">${escapeHtml(item.name)}</div>
               <div class="card-badges">
                 ${item.custom ? '<span class="badge custom">Tự thêm</span>' : ''}
                 ${item.group ? `<span class="badge">${escapeHtml(item.group)}</span>` : ''}
+                <span class="badge alg-count-badge">${algs.length} cách</span>
               </div>
             </div>
+            ${diagramHtml}
           </div>
 
+          ${slotsHtml}
+
           <div class="card-algs">
-            ${item.algs.map((a, idx) => `
-              <div class="alg-line">
-                <div class="alg-line-text"><span class="alg-idx">${idx + 1}.</span>${escapeHtml(a)}</div>
-                <button class="btn-alg-play" data-sim-id="${item.id}" data-alg-idx="${idx}" title="Mô phỏng cách ${idx + 1}">▶</button>
-              </div>
-            `).join('')}
+            ${renderCardAlgsHtml(item, activeSlot)}
           </div>
 
           <div class="card-actions">
@@ -473,18 +584,42 @@
             <button class="btn-sim" data-sim-id="${item.id}">Mô phỏng ▶</button>
           </div>
         </article>
-      `)
+      `;
+      })
       .join('');
 
-    formulasGrid.querySelectorAll('.btn-sim, .btn-alg-play').forEach(btn => {
+    const bindPlayButtons = (root) => {
+      root.querySelectorAll('.btn-sim, .btn-alg-play').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = list.find(i => i.id === btn.dataset.simId);
+          const algIdx = btn.dataset.algIdx ? parseInt(btn.dataset.algIdx, 10) : 0;
+          if (found) {
+            const slot = found.slots ? (cardSlotMap[found.id] || 'FR') : 'FR';
+            setSimCategory(found.category);
+            selectFormula(found, algIdx, slot);
+            switchMainTab('simulator');
+          }
+        });
+      });
+    };
+
+    bindPlayButtons(formulasGrid);
+
+    formulasGrid.querySelectorAll('.card-slots .slot-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const found = list.find(i => i.id === btn.dataset.simId);
-        const algIdx = btn.dataset.algIdx ? parseInt(btn.dataset.algIdx, 10) : 0;
-        if (found) {
-          setSimCategory(found.category);
-          selectFormula(found, algIdx);
-          switchMainTab('simulator');
-        }
+        const card = btn.closest('.formula-card');
+        const id = card.dataset.cardId;
+        const slotKey = btn.dataset.slotKey;
+        cardSlotMap[id] = slotKey;
+        const found = list.find(i => i.id === id);
+        if (!found) return;
+
+        card.querySelectorAll('.card-slots .slot-btn').forEach(b => b.classList.toggle('active', b.dataset.slotKey === slotKey));
+        const algsContainer = card.querySelector('.card-algs');
+        algsContainer.innerHTML = renderCardAlgsHtml(found, slotKey);
+        const countBadge = card.querySelector('.alg-count-badge');
+        if (countBadge) countBadge.textContent = `${getAlgsForFormula(found, slotKey).length} cách`;
+        bindPlayButtons(algsContainer);
       });
     });
 

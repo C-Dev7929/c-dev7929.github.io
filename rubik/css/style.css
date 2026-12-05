@@ -280,10 +280,42 @@ html, body {
   left: 14px;
   right: 14px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   pointer-events: none;
   gap: 8px;
+}
+
+.overlay-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ll-preview {
+  pointer-events: auto;
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: 7px 19px 19px 19px 7px;
+  grid-template-rows: 7px 19px 19px 19px 7px;
+  gap: 2px;
+}
+
+.ll-cell {
+  border-radius: 3px;
+  border: 1px solid rgba(15, 23, 42, 0.7);
+}
+.ll-side {
+  border-radius: 2px;
+}
+.ll-empty {
+  background: transparent;
 }
 
 .active-case-badge {
@@ -343,12 +375,38 @@ html, body {
   flex-shrink: 0;
 }
 
-.alg-variants {
+.alg-variants,
+.slot-selector-row {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
   max-height: 70px;
   overflow-y: auto;
+}
+.slot-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.slot-btn:hover {
+  border-color: #64748b;
+  color: var(--text);
+}
+.slot-btn.active {
+  border-color: var(--success);
+  color: var(--success);
+  background: rgba(74, 222, 128, 0.14);
+}
+.card-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 .variant-btn {
   background: var(--bg);
@@ -645,6 +703,25 @@ html, body {
   justify-content: space-between;
   gap: 8px;
 }
+.card-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.case-diagram-svg {
+  flex-shrink: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+}
 .card-title {
   font-weight: 700;
   font-size: 15px;
@@ -693,6 +770,17 @@ html, body {
   color: var(--text-muted);
   font-size: 11px;
   margin-right: 4px;
+}
+.rot-badge {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.14);
+  color: var(--success);
+  margin-left: 6px;
+  white-space: nowrap;
 }
 .btn-alg-play {
   background: var(--accent-soft);
@@ -883,6 +971,13 @@ html, body {
   .active-case-badge {
     font-size: 11px;
     padding: 4px 10px;
+  }
+
+  .ll-preview {
+    padding: 5px;
+    grid-template-columns: 6px 15px 15px 15px 6px;
+    grid-template-rows: 6px 15px 15px 15px 6px;
+    gap: 2px;
   }
 
   .ctrl-btn {

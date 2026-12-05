@@ -95,7 +95,10 @@
         <div class="sim-stage-wrap">
           <div id="cubeViewport" class="cube-viewport">
             <div class="viewport-overlay-top">
-              <div id="activeCaseBadge" class="active-case-badge">Chưa chọn công thức</div>
+              <div class="overlay-left-col">
+                <div id="activeCaseBadge" class="active-case-badge">Chưa chọn công thức</div>
+                <div id="llPreview" class="ll-preview hidden" title="Mặt U (Vàng) & tầng 3 các mặt xung quanh"></div>
+              </div>
               <div class="view-actions">
                 <button id="btnResetView" class="chip-btn" title="Đưa về góc nhìn mặc định">Reset góc nhìn</button>
                 <button id="btnViewWhite" class="chip-btn" title="Xoay nhanh để xem mặt D trắng">Xem mặt D</button>
@@ -106,6 +109,7 @@
 
           <!-- Playback & Move Bar -->
           <div class="playback-bar">
+            <div id="slotSelectorRow" class="slot-selector-row hidden"></div>
             <div id="algSelectorRow" class="alg-variants hidden"></div>
             <div id="moveTokens" class="move-tokens">
               <span class="move-empty">Chọn một công thức bên phải (hoặc từ tab Công thức) để mô phỏng</span>
@@ -211,6 +215,7 @@
   <script src="js/three.min.js"></script>
   <script src="data/formulas.js"></script>
   <script src="js/rubik3d.js"></script>
+  <script src="js/diagrams.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
