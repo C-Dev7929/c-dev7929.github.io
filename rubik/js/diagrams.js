@@ -227,8 +227,86 @@
     return `<svg class="case-diagram-svg" viewBox="0 0 84 84" width="76" height="76" xmlns="http://www.w3.org/2000/svg">${rects}${overlaySvg}</svg>`;
   }
 
+  // Render F2L: 3/4 isometric cube focused on the target slot (FR, FL, BR, BL)
+  // Dims irrelevant Last Layer pieces so the target corner-edge pair stands out clearly
+  function renderF2LSvg(algStr, slot = 'FR') {
+    const stickers = getCaseStickers(algStr);
+    const ySteps = slot === 'FL' ? 1 : slot === 'BL' ? 2 : slot === 'BR' ? 3 : 0;
+    const tx = (slot === 'FR' || slot === 'BR') ? 1 : -1;
+    const tz = (slot === 'FR' || slot === 'FL') ? 1 : -1;
+
+    const uGrid = Array.from({ length: 3 }, () => Array(3).fill({ fill: '#334155', pair: false }));
+    const fGrid = Array.from({ length: 3 }, () => Array(3).fill({ fill: '#334155', pair: false }));
+    const rGrid = Array.from({ length: 3 }, () => Array(3).fill({ fill: '#334155', pair: false }));
+
+    for (const s of stickers) {
+      const p = rotVec(s.p, 'y', ySteps);
+      const n = rotVec(s.n, 'y', ySteps);
+      const [x, y, z] = p;
+      const [nx, ny, nz] = n;
+      const [hx, hy, hz] = s.home;
+
+      const isTargetPair = (hx === tx && hz === tz && (hy === -1 || hy === 0));
+      const isIrrelevantLL = (hy === 1 && (hx !== 0 || hz !== 0));
+      const fill = isIrrelevantLL ? '#334155' : (HEX[s.col] || '#334155');
+      const cell = { fill, pair: isTargetPair };
+
+      if (y === 1 && ny === 1) {
+        uGrid[1 - x][1 - z] = cell;
+      } else if (z === 1 && nz === 1) {
+        fGrid[1 - x][1 - y] = cell;
+      } else if (x === 1 && nx === 1) {
+        rGrid[1 - z][1 - y] = cell;
+      }
+    }
+
+    const ox = 42, oy = 42;
+    const ux = -10, uy = -6;
+    const vx = 10, vy = -6;
+    const dx = 0, dy = 11.5;
+
+    const poly = (p1, p2, p3, p4, cell) => {
+      const pts = [p1, p2, p3, p4].map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' ');
+      const stroke = cell.pair ? '#ffffff' : '#0f172a';
+      const sw = cell.pair ? '1.35' : '0.9';
+      return `<polygon points="${pts}" fill="${cell.fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" />`;
+    };
+
+    let polys = '';
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        const p1 = [ox + i * ux + j * vx, oy + i * uy + j * vy];
+        const p2 = [ox + (i + 1) * ux + j * vx, oy + (i + 1) * uy + j * vy];
+        const p3 = [ox + (i + 1) * ux + (j + 1) * vx, oy + (i + 1) * uy + (j + 1) * vy];
+        const p4 = [ox + i * ux + (j + 1) * vx, oy + i * uy + (j + 1) * vy];
+        polys += poly(p1, p2, p3, p4, uGrid[i][j]);
+      }
+    }
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        const p1 = [ox + i * ux + j * dx, oy + i * uy + j * dy];
+        const p2 = [ox + (i + 1) * ux + j * dx, oy + (i + 1) * uy + j * dy];
+        const p3 = [ox + (i + 1) * ux + (j + 1) * dx, oy + (i + 1) * uy + (j + 1) * dy];
+        const p4 = [ox + i * ux + (j + 1) * dx, oy + i * uy + (j + 1) * dy];
+        polys += poly(p1, p2, p3, p4, fGrid[i][j]);
+      }
+    }
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        const p1 = [ox + i * vx + j * dx, oy + i * vy + j * dy];
+        const p2 = [ox + (i + 1) * vx + j * dx, oy + (i + 1) * vy + j * dy];
+        const p3 = [ox + (i + 1) * vx + (j + 1) * dx, oy + (i + 1) * vy + (j + 1) * dy];
+        const p4 = [ox + i * vx + (j + 1) * dx, oy + i * vy + (j + 1) * dy];
+        polys += poly(p1, p2, p3, p4, rGrid[i][j]);
+      }
+    }
+
+    return `<svg class="case-diagram-svg" viewBox="0 0 84 84" width="76" height="76" xmlns="http://www.w3.org/2000/svg">${polys}</svg>`;
+  }
+
   global.RubikDiagrams = {
     renderOLLSvg,
     renderPLLSvg,
+    renderF2LSvg,
   };
 })(window);

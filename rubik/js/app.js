@@ -251,6 +251,7 @@
     cube.resetSolved();
     const inverse = window.RubikParser.invertAlgorithm(currentMoves);
     cube.applyInstant(inverse);
+    cube.setF2LHighlight(selectedFormula && selectedFormula.category === 'F2L');
     currentStep = 0;
     renderMoveTokens();
     updateControlStates();
@@ -260,6 +261,7 @@
   function setSolvedState() {
     pausePlayback();
     cube.resetSolved();
+    cube.setF2LHighlight(selectedFormula && selectedFormula.category === 'F2L');
     currentStep = currentMoves.length;
     renderMoveTokens();
     updateControlStates();
@@ -551,6 +553,7 @@
         if (window.RubikDiagrams && primaryAlg) {
           if (item.category === 'OLL') diagramHtml = window.RubikDiagrams.renderOLLSvg(primaryAlg);
           else if (item.category === 'PLL') diagramHtml = window.RubikDiagrams.renderPLLSvg(primaryAlg);
+          else if (item.category === 'F2L') diagramHtml = window.RubikDiagrams.renderF2LSvg(primaryAlg, activeSlot);
         }
         const slotsHtml = item.slots ? `
           <div class="card-slots" data-card-id="${item.id}">
@@ -619,6 +622,13 @@
         algsContainer.innerHTML = renderCardAlgsHtml(found, slotKey);
         const countBadge = card.querySelector('.alg-count-badge');
         if (countBadge) countBadge.textContent = `${getAlgsForFormula(found, slotKey).length} cách`;
+        if (window.RubikDiagrams && found.category === 'F2L') {
+          const algsForSlot = getAlgsForFormula(found, slotKey);
+          const oldSvg = card.querySelector('.case-diagram-svg');
+          if (oldSvg && algsForSlot[0]) {
+            oldSvg.outerHTML = window.RubikDiagrams.renderF2LSvg(algsForSlot[0], slotKey);
+          }
+        }
         bindPlayButtons(algsContainer);
       });
     });

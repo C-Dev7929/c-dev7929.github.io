@@ -1,4 +1,4 @@
-// Strictly verified: 41 F2L (with FR/FL/BR/BL slots, rotationless prioritized) + 57 OLL + 21 PLL
+// Strictly verified: 41 F2L (Basic + Advanced SpeedCubeDB, FR/FL/BR/BL) + 57 OLL (SpeedCubeDB canonical) + 21 PLL
 window.DEFAULT_FORMULAS = {
   "f2l": [
     {
@@ -7,20 +7,35 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #1",
       "group": "Basic Insert",
       "algs": [
-        "(U R U' R')"
+        "(U R U' R')",
+        "R' F R F'",
+        "y' r' U' R U M'",
+        "y U F' L F L2 U L"
       ],
       "slots": {
         "FR": [
-          "(U R U' R')"
+          "(U R U' R')",
+          "R' F R F'",
+          "y' r' U' R U M'",
+          "y U F' L F L2 U L"
         ],
         "FL": [
-          "U' L' U L"
+          "U' L' U L",
+          "L F' L' F",
+          "r U' r' F",
+          "U r' U' F U F' r"
         ],
         "BR": [
-          "U' R' U R"
+          "U' R' U R",
+          "R f' U' f",
+          "U2 R' U2 R",
+          "U R' F' U F U' R"
         ],
         "BL": [
-          "U L U' L'"
+          "U L U' L'",
+          "L' f U f'",
+          "U2 L U2 L'",
+          "U' r U B' U' B r'"
         ]
       },
       "custom": false
@@ -32,26 +47,37 @@ window.DEFAULT_FORMULAS = {
       "group": "Basic Insert",
       "algs": [
         "U' F' U F",
+        "F R' F' R",
         "y' (U' R' U R)",
         "y U' (L' U L)"
       ],
       "slots": {
         "FR": [
           "U' F' U F",
+          "F R' F' R",
           "y' (U' R' U R)",
           "y U' (L' U L)"
         ],
         "FL": [
           "U F U' F'",
+          "d R U' R'",
+          "F' r U r'",
+          "F' L F L'",
           "y U L U' L'",
           "y' U R U' R'"
         ],
         "BR": [
+          "U f R' f'",
+          "d L U' L'",
+          "r' U' R U M'",
           "U B U' B'",
           "y U R U' R'",
           "y' U L U' L'"
         ],
         "BL": [
+          "U' f' L f",
+          "d' R' U R",
+          "l U L' U' M'",
           "U' B' U B",
           "y' U' L' U L",
           "y U' R' U R"
@@ -66,29 +92,38 @@ window.DEFAULT_FORMULAS = {
       "group": "Basic Insert",
       "algs": [
         "F' U' F",
+        "S U R U' R' S'",
         "y' (R' U' R)",
         "y (L' U' L)"
       ],
       "slots": {
         "FR": [
           "F' U' F",
+          "S U R U' R' S'",
           "y' (R' U' R)",
           "y (L' U' L)"
         ],
         "FL": [
           "F U F'",
+          "S' L F' L' f",
+          "U' M L' U L U' M'",
           "y L U L'",
           "y' R U R'"
         ],
         "BR": [
+          "f R f'",
+          "U' r R2 U R U' M",
           "B U B'",
           "y R U R'",
           "y' L U L'"
         ],
         "BL": [
+          "f' L' f",
           "B' U' B",
+          "U' R U B' U' B R'",
           "y' L' U' L",
-          "y R' U' R"
+          "y R' U' R",
+          "f' r' U z"
         ]
       },
       "custom": false
@@ -99,20 +134,35 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #4",
       "group": "Basic Insert",
       "algs": [
-        "(R U R')"
+        "(R U R')",
+        "y' f R f'",
+        "y F U F'",
+        "y2 L U L'"
       ],
       "slots": {
         "FR": [
-          "(R U R')"
+          "(R U R')",
+          "y' f R f'",
+          "y F U F'",
+          "y2 L U L'"
         ],
         "FL": [
-          "L' U' L"
+          "L' U' L",
+          "L' U L U L' U L",
+          "U S' F U' F' U S",
+          "U2 R' F R U R' F' R",
+          "y' S U R U' R' S'"
         ],
         "BR": [
-          "R' U' R"
+          "R' U' R",
+          "U2 r' R' F R F' r",
+          "U S f R' f' U S'",
+          "U f2 F' R' f' U S'"
         ],
         "BL": [
-          "L U L'"
+          "L U L'",
+          "r B r'",
+          "y2 R U R'"
         ]
       },
       "custom": false
@@ -123,20 +173,35 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #5",
       "group": "Edge & Corner in U",
       "algs": [
-        "U' (R U R') (U2 R U' R')"
+        "F2 L' U' L U F2",
+        "U' (R U R') (U2 R U' R')",
+        "U' R U R' U' R U2 R'",
+        "U' R U R' U R' F R F'"
       ],
       "slots": {
         "FR": [
-          "U' (R U R') (U2 R U' R')"
+          "F2 L' U' L U F2",
+          "U' (R U R') (U2 R U' R')",
+          "U' R U R' U' R U2 R'",
+          "U' R U R' U R' F R F'"
         ],
         "FL": [
-          "U L' U' L U2 L' U L"
+          "F2 R U R' U' F2",
+          "U L' U' L U2 L' U L",
+          "U L' U' L U L' U2 L",
+          "R' F2 R U R' U' F2 U R"
         ],
         "BR": [
-          "U R' U' R U2 R' U R"
+          "U2 R' F' U' F U2 R",
+          "U R' U' R U2 R' U R",
+          "y2 U L' U' L U2 L' U L",
+          "U' y r U' R' U R U r'"
         ],
         "BL": [
-          "U' L U L' U2 L U' L'"
+          "U' L U L' U2 L U' L'",
+          "U' L U L' U' L U2 L'",
+          "y2 U' R U R' U2 R U' R'",
+          "U y' l' U L U' L' U' l"
         ]
       },
       "custom": false
@@ -148,24 +213,44 @@ window.DEFAULT_FORMULAS = {
       "group": "Edge & Corner in U",
       "algs": [
         "U F' U' F U F' U2' F",
-        "(y'U)(R' U' R) (U R' U2' R)"
+        "U' r U' R' U R U r'",
+        "d R' U' R U2 R' U R",
+        "(y'U)(R' U' R) (U R' U2' R)",
+        "y' U R' U' R U2 R' U R",
+        "y U L' U' L U2 L' U L"
       ],
       "slots": {
         "FR": [
           "U F' U' F U F' U2' F",
-          "(y'U)(R' U' R) (U R' U2' R)"
+          "U' r U' R' U R U r'",
+          "d R' U' R U2 R' U R",
+          "(y'U)(R' U' R) (U R' U2' R)",
+          "y' U R' U' R U2 R' U R",
+          "y U L' U' L U2 L' U L"
         ],
         "FL": [
+          "U2 F R U R' U2 F'",
           "U' F U F' U' F U2' F'",
-          "y U' L U L' U' L U2' L'"
+          "U R' F r U' r' F' R",
+          "U l' U L U' L' U' l",
+          "y U' L U L' U' L U2' L'",
+          "y' U' R U R' U2 R U' R'"
         ],
         "BR": [
+          "R2 F' U' F U R2",
+          "U r' U R U' R' U' r",
+          "d' R U R' U2 R U' R'",
+          "U' R' F R U R' U' F' R",
           "U' B U B' U' B U2' B'",
           "y U' R U R' U' R U2' R'"
         ],
         "BL": [
+          "U' l U' L' U L U l'",
+          "U r U' r' U' L U F L'",
+          "U L F' L' U' L U F L'",
           "U B' U' B U B' U2' B",
-          "y' U L' U' L U L' U2' L"
+          "y' U L' U' L U L' U2' L",
+          "y U R' U' R U R' U2 R"
         ]
       },
       "custom": false
@@ -176,20 +261,33 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #7",
       "group": "Edge & Corner in U",
       "algs": [
-        "U' (R U2' R') (U2 R U' R')"
+        "M' U' M U2 r U' r'",
+        "U' (R U2' R') (U2 R U' R')",
+        "U' R U2 R' U' R U2 R'",
+        "U' R U2 R' U R' F R F'"
       ],
       "slots": {
         "FR": [
-          "U' (R U2' R') (U2 R U' R')"
+          "M' U' M U2 r U' r'",
+          "U' (R U2' R') (U2 R U' R')",
+          "U' R U2 R' U' R U2 R'",
+          "U' R U2 R' U R' F R F'"
         ],
         "FL": [
-          "U L' U2' L U2 L' U L"
+          "U L' U2' L U2 L' U L",
+          "U r' F2 r U2 r' F r",
+          "U L' U2 L U L' U2 L",
+          "U L' U2 L U' L F' L' F",
+          "U' R' U2 R U R' U R U2 L' U L"
         ],
         "BR": [
-          "U R' U2' R U2 R' U R"
+          "U R' U2' R U2 R' U R",
+          "U R' U2 R U R' U2 R"
         ],
         "BL": [
-          "U' L U2' L' U2 L U' L'"
+          "M U' M' U2 l U' l'",
+          "U' L U2' L' U2 L U' L'",
+          "U' L U2 L' U' L U2 L'"
         ]
       },
       "custom": false
@@ -200,25 +298,45 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #8",
       "group": "Edge & Corner in U",
       "algs": [
+        "r' U2 R2 U R2 U r",
         "U F' U2' F U F' U2' F",
-        "(y'U)(R' U2' R) (U R' U2' R)"
+        "d R' U2 R U R' U2 R",
+        "(y'U)(R' U2' R) (U R' U2' R)",
+        "y' U R' U2 R U2 R' U R",
+        "y U L' U2 L U2 L' U L"
       ],
       "slots": {
         "FR": [
+          "r' U2 R2 U R2 U r",
           "U F' U2' F U F' U2' F",
-          "(y'U)(R' U2' R) (U R' U2' R)"
+          "d R' U2 R U R' U2 R",
+          "(y'U)(R' U2' R) (U R' U2' R)",
+          "y' U R' U2 R U2 R' U R",
+          "y U L' U2 L U2 L' U L"
         ],
         "FL": [
+          "F U R U2 R' U F'",
+          "l U2 L2 U' L2 U' l'",
           "U' F U2' F' U' F U2' F'",
+          "d' L U2 L' U2 L U' L'",
+          "U' F U2 R U' R' U F'",
           "y U' L U2' L' U' L U2' L'"
         ],
         "BR": [
+          "r U2 R2 U' R2 U' r'",
+          "F R U R2 U' R F'",
           "U' B U2' B' U' B U2' B'",
-          "y U' R U2' R' U' R U2' R'"
+          "y U' R U2' R' U' R U2' R'",
+          "y' U' L U2 L' U2 L U' L'",
+          "y U' R U2 R' U2 R U' R'"
         ],
         "BL": [
+          "l' U2 L2 U L2 U l",
+          "F' L' U' L2 U L' F",
+          "d L' U2 L U2 L' U L",
           "U B' U2' B U B' U2' B",
-          "y' U L' U2' L U L' U2' L"
+          "y' U L' U2' L U L' U2' L",
+          "y U R' U2 R U R' U2 R"
         ]
       },
       "custom": false
@@ -231,29 +349,39 @@ window.DEFAULT_FORMULAS = {
       "algs": [
         "R U' R' U F' U' F",
         "U' R U' R' U F' U' F",
-        "U' (R U' R') (y'U)(R' U' R)",
-        "U' (R U' R' U) y' (R' U' R)"
+        "U' R U' R' d R' U' R",
+        "d R' U' R U' R' U' R",
+        "F R U R' U' F' R U' R'",
+        "U' (R U' R') (y'U)(R' U' R)"
       ],
       "slots": {
         "FR": [
           "R U' R' U F' U' F",
           "U' R U' R' U F' U' F",
-          "U' (R U' R') (y'U)(R' U' R)",
-          "U' (R U' R' U) y' (R' U' R)"
+          "U' R U' R' d R' U' R",
+          "d R' U' R U' R' U' R",
+          "F R U R' U' F' R U' R'",
+          "U' (R U' R') (y'U)(R' U' R)"
         ],
         "FL": [
           "L' U L U' F U F'",
+          "F U' R U R' U2 F'",
           "U L' U L U' F U F'",
+          "d' L U L' U L U L'",
           "U L' U L y U' L U L'",
           "U L' U L U' y L U L'"
         ],
         "BR": [
+          "R2 U' F' U F R2",
+          "U R' U R U' f R f'",
+          "d' R U R' U R U R'",
           "R' U R U' B U B'",
           "U R' U R U' B U B'",
-          "U R' U R y U' R U R'",
-          "U R' U R U' y R U R'"
+          "U R' U R y U' R U R'"
         ],
         "BL": [
+          "U' L U' L' U f' L' f",
+          "d L' U' L U' L' U' L",
           "L U' L' U B' U' B",
           "U' L U' L' U B' U' B",
           "U' L U' L' y' U L' U' L",
@@ -268,20 +396,36 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #10",
       "group": "Edge & Corner in U",
       "algs": [
-        "U2 (R U' R') (U' R U R')"
+        "U2 (R U' R') (U' R U R')",
+        "U' R U R' U R U R'",
+        "d R' U R d' R U R'",
+        "y' U R' U R U' f R f'"
       ],
       "slots": {
         "FR": [
-          "U2 (R U' R') (U' R U R')"
+          "U2 (R U' R') (U' R U R')",
+          "U' R U R' U R U R'",
+          "d R' U R d' R U R'",
+          "y' U R' U R U' f R f'"
         ],
         "FL": [
-          "U2 L' U L U L' U' L"
+          "F2 U R U' R' F2",
+          "U2 L' U L U L' U' L",
+          "U L' U' L U' L' U' L",
+          "U' F U' F' U L' U' L",
+          "L' U L U' L' U' L U2 L' U L"
         ],
         "BR": [
-          "U2 R' U R U R' U' R"
+          "U2 R' U R U R' U' R",
+          "U R' U' R U' R' U' R",
+          "U2 r U R' U R' U' R2 U' r'",
+          "R' U R U' R' U' R U2 R' U R"
         ],
         "BL": [
-          "U2 L U' L' U' L U L'"
+          "U2 L U' L' U' L U L'",
+          "U' L U L' U L U L'",
+          "L U' L' U L U L' U2 L U' L'",
+          "y2 U' R U R' U R U R'"
         ]
       },
       "custom": false
@@ -292,35 +436,45 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #11",
       "group": "Edge & Corner in U",
       "algs": [
+        "F' U L' U2 L U2 F",
         "U' (R U2' R') d (R' U' R)",
         "U' R U2' R' U F' U' F",
+        "y' R U2 R2 U' R2 U' R'",
         "U' (R U2' R') (y'U)(R' U' R)",
         "U' (R U2' R' U) y' (R' U' R)"
       ],
       "slots": {
         "FR": [
+          "F' U L' U2 L U2 F",
           "U' (R U2' R') d (R' U' R)",
           "U' R U2' R' U F' U' F",
+          "y' R U2 R2 U' R2 U' R'",
           "U' (R U2' R') (y'U)(R' U' R)",
           "U' (R U2' R' U) y' (R' U' R)"
         ],
         "FL": [
           "U L' U2' L d' L U L'",
           "U L' U2' L U' F U F'",
+          "L' U2 L U l' U l U2 l' U' l",
+          "y' R' U2 R2 U R2 U R",
           "U L' U2' L y U' L U L'",
           "U L' U2' L U' y L U L'"
         ],
         "BR": [
+          "f R' U R2 U' R2 f'",
           "U R' U2' R d' R U R'",
+          "U R' U2 R U' f R f'",
+          "U R' U2 R M U2 R' U R U M'",
           "U R' U2' R U' B U B'",
-          "U R' U2' R y U' R U R'",
-          "U R' U2' R U' y R U R'"
+          "U R' U2' R y U' R U R'"
         ],
         "BL": [
           "U' L U2' L' d L' U' L",
+          "U' L U2 L' U f' L' f",
+          "L U2 L' U' l U' l' U2 l U l'",
           "U' L U2' L' U B' U' B",
-          "U' L U2' L' y' U L' U' L",
-          "U' L U2' L' U y' L' U' L"
+          "y R U2 R2 U' R2 U' R'",
+          "U' L U2' L' y' U L' U' L"
         ]
       },
       "custom": false
@@ -331,20 +485,35 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #12",
       "group": "Edge & Corner in U",
       "algs": [
-        "(R U' R') (U R U' R') (U2 R U' R')"
+        "R' U2 R2 U R2 U R",
+        "U F' U2 F U' R U R'",
+        "(R U' R') (U R U' R') (U2 R U' R')",
+        "U R U' R' U' R U R' U' R U R'"
       ],
       "slots": {
         "FR": [
-          "(R U' R') (U R U' R') (U2 R U' R')"
+          "R' U2 R2 U R2 U R",
+          "U F' U2 F U' R U R'",
+          "(R U' R') (U R U' R') (U2 R U' R')",
+          "U R U' R' U' R U R' U' R U R'"
         ],
         "FL": [
-          "L' U L U' L' U L U2 L' U L"
+          "L U2 L2 U' L2 U' L'",
+          "U' F U2 F' U r' F' r",
+          "L' U L U' L' U L U2 L' U L",
+          "F U R U' R' U R U' R' U F'"
         ],
         "BR": [
-          "R' U R U' R' U R U2 R' U R"
+          "R U2 R2 U' R2 U' R'",
+          "d' R U2 R' U F' U' F",
+          "R' U R U' R' U R U2 R' U R",
+          "R' U R U' R' U R U R' U2 R"
         ],
         "BL": [
-          "L U' L' U L U' L' U2 L U' L'"
+          "L' U2 L2 U L2 U L",
+          "d L' U2 L U' F U F'",
+          "L U' L' U L U' L' U2 L U' L'",
+          "U2 R' U2 R U2 L U L' U2 R' U R"
         ]
       },
       "custom": false
@@ -356,24 +525,40 @@ window.DEFAULT_FORMULAS = {
       "group": "Edge & Corner in U",
       "algs": [
         "U F' U F U' F' U' F",
+        "d R' U R U' R' U' R",
+        "M' U' R U R' U2 R U' r'",
+        "R U' R' U R' F R F' R U' R'",
         "(y'U)(R' U R U') (R' U' R)"
       ],
       "slots": {
         "FR": [
           "U F' U F U' F' U' F",
+          "d R' U R U' R' U' R",
+          "M' U' R U R' U2 R U' r'",
+          "R U' R' U R' F R F' R U' R'",
           "(y'U)(R' U R U') (R' U' R)"
         ],
         "FL": [
           "U' F U' F' U F U F'",
-          "y U' L U' L' U L U L'"
+          "d' L U' L' U L U L'",
+          "M' U L' U' L U2 L' U l",
+          "y U' L U' L' U L U L'",
+          "y' U' R U' R' U R U R'"
         ],
         "BR": [
+          "d' R U' R' U R U R'",
+          "U' f R' f' U f R f'",
           "U' B U' B' U B U B'",
-          "y U' R U' R' U R U R'"
+          "y U' R U' R' U R U R'",
+          "y' U' L U' L' U L U L'"
         ],
         "BL": [
+          "d L' U L U' L' U' L",
+          "U f' L f U' f' L' f",
+          "U L U' L F' L2 U' L U F U L'",
           "U B' U B U' B' U' B",
-          "y' U L' U L U' L' U' L"
+          "y' U L' U L U' L' U' L",
+          "y U R' U R U' R' U' R"
         ]
       },
       "custom": false
@@ -384,20 +569,31 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #14",
       "group": "Edge & Corner in U",
       "algs": [
-        "U' (R U' R') U (R U R')"
+        "U' (R U' R') U (R U R')",
+        "U2 R2 U R' U R U2 R2",
+        "R U2 R' U2 R U R' U2 R U' R'",
+        "U' R2 D R' U R D' R2"
       ],
       "slots": {
         "FR": [
-          "U' (R U' R') U (R U R')"
+          "U' (R U' R') U (R U R')",
+          "U2 R2 U R' U R U2 R2",
+          "R U2 R' U2 R U R' U2 R U' R'",
+          "U' R2 D R' U R D' R2"
         ],
         "FL": [
-          "U L' U L U' L' U' L"
+          "U L' U L U' L' U' L",
+          "U L F' L2 U' L U L F L'",
+          "U L' U L U' L' U L U L' U L",
+          "y' R U' R' U2 R U' R' U F' U F"
         ],
         "BR": [
-          "U R' U R U' R' U' R"
+          "U R' U R U' R' U' R",
+          "U R' U R U' R' U R U R' U R"
         ],
         "BL": [
-          "U' L U' L' U L U L'"
+          "U' L U' L' U L U L'",
+          "U' L U' L' U L U' L' U' L U' L'"
         ]
       },
       "custom": false
@@ -408,20 +604,35 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #15",
       "group": "Edge & Corner in U",
       "algs": [
-        "(R U R' U2') (R U' R') (U R U' R')"
+        "M U r U' r' U' M'",
+        "F' U F U2 R U R'",
+        "(R U R' U2') (R U' R') (U R U' R')",
+        "R' D' R U' R' D R U R U' R'"
       ],
       "slots": {
         "FR": [
-          "(R U R' U2') (R U' R') (U R U' R')"
+          "M U r U' r' U' M'",
+          "F' U F U2 R U R'",
+          "(R U R' U2') (R U' R') (U R U' R')",
+          "R' D' R U' R' D R U R U' R'"
         ],
         "FL": [
-          "L' U' L U2' L' U L U' L' U L"
+          "F U' R U' R' U2 F'",
+          "M U' l' U l U M'",
+          "L' U' L U2' L' U L U' L' U L",
+          "L' U2 L U' L' U' L U' L' U L"
         ],
         "BR": [
-          "R' U' R U2' R' U R U' R' U R"
+          "M' U' r' U r U M",
+          "F R' F' R U2 R' U' R2 U' R'",
+          "R' U' R U2' R' U R U' R' U R",
+          "U2 R' U' R U R D R' U' R D' R'"
         ],
         "BL": [
-          "L U L' U2' L U' L' U L U' L'"
+          "M' U l U' l' U' M",
+          "f' L f U2 L U L'",
+          "L U L' U2' L U' L' U L U' L'",
+          "L U2 L' U L U L' U L U' L'"
         ]
       },
       "custom": false
@@ -433,24 +644,38 @@ window.DEFAULT_FORMULAS = {
       "group": "Edge & Corner in U",
       "algs": [
         "R U' R' U2 F' U' F",
+        "R U' R' U d R' U' R",
+        "U M' U R U' r' U' R U R'",
         "(R U' R')(U2y') (R' U' R)"
       ],
       "slots": {
         "FR": [
           "R U' R' U2 F' U' F",
+          "R U' R' U d R' U' R",
+          "U M' U R U' r' U' R U R'",
           "(R U' R')(U2y') (R' U' R)"
         ],
         "FL": [
           "L' U L U2 F U F'",
+          "F U2 R U R' U F'",
+          "U L' l U' l' U l U l' U L",
           "L' U L U2 y L U L'"
         ],
         "BR": [
+          "R' U R U2 f R f'",
+          "R' U R U' d' R U R'",
+          "R2 F R F' R U R' U2 R",
+          "R2 F R F' R U2 R' U R",
           "R' U R U2 B U B'",
           "R' U R U2 y R U R'"
         ],
         "BL": [
+          "L U' L' U2 f' L' f",
+          "L U' L' U' d' R' U' R",
+          "L2 F' L' F L' U2 L U' L'",
           "L U' L' U2 B' U' B",
-          "L U' L' U2 y' L' U' L"
+          "L U' L' U2 y' L' U' L",
+          "L U' L' y U2 R' U' R"
         ]
       },
       "custom": false
@@ -461,11 +686,17 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #17",
       "group": "Edge & Corner in U",
       "algs": [
-        "(R U2' R' U') (R U R')"
+        "(R U2' R' U') (R U R')",
+        "R U R' U' R U2 R' U2 R U R'",
+        "y2 L U2 L' U' L U L'",
+        "y L F' L' F L' U L U' L' U L"
       ],
       "slots": {
         "FR": [
-          "(R U2' R' U') (R U R')"
+          "(R U2' R' U') (R U R')",
+          "R U R' U' R U2 R' U2 R U R'",
+          "y2 L U2 L' U' L U L'",
+          "y L F' L' F L' U L U' L' U L"
         ],
         "FL": [
           "L' U2' L U L' U' L"
@@ -474,7 +705,8 @@ window.DEFAULT_FORMULAS = {
           "R' U2' R U R' U' R"
         ],
         "BL": [
-          "L U2' L' U' L U L'"
+          "L U2' L' U' L U L'",
+          "L U L' U' L U2 L' U2 L U L'"
         ]
       },
       "custom": false
@@ -486,24 +718,38 @@ window.DEFAULT_FORMULAS = {
       "group": "Edge & Corner in U",
       "algs": [
         "F' U2' F U F' U' F",
-        "y' (R' U2' R) (U R' U' R)"
+        "R' F R F' R U' R' U R U' R'",
+        "y' (R' U2' R) (U R' U' R)",
+        "y L' U2 L U L' U' L"
       ],
       "slots": {
         "FR": [
           "F' U2' F U F' U' F",
-          "y' (R' U2' R) (U R' U' R)"
+          "R' F R F' R U' R' U R U' R'",
+          "y' (R' U2' R) (U R' U' R)",
+          "y L' U2 L U L' U' L"
         ],
         "FL": [
           "F U2' F' U' F U F'",
-          "y L U2' L' U' L U L'"
+          "L F' L' F L' U L U' L' U L",
+          "L' U2 L U2 l' U L U' L' U' l",
+          "y L U2' L' U' L U L'",
+          "y' R U2 R' U' R U R'"
         ],
         "BR": [
+          "R' U2 F R U R' U' F' R",
+          "l U' R' U l' U R U' R' U R",
           "B U2' B' U' B U B'",
-          "y R U2' R' U' R U R'"
+          "y R U2' R' U' R U R'",
+          "y' L U2 L' U' L U L'"
         ],
         "BL": [
+          "L U2 F' L' U' L U F L'",
+          "U F U R U' R' F' L U L'",
+          "L U2 L' U2 l U' L' U L U l'",
           "B' U2' B U B' U' B",
-          "y' L' U2' L U L' U' L"
+          "y' L' U2' L U L' U' L",
+          "y R' U2 R U R' U' R"
         ]
       },
       "custom": false
@@ -514,20 +760,30 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #19",
       "group": "Edge & Corner in U",
       "algs": [
-        "U (R U2' R') (U R U' R')"
+        "U R U2 R2 F R F'",
+        "U (R U2' R') (U R U' R')",
+        "d f R2 f' U f R' f'",
+        "R U' R' U R U' R' U R U R'"
       ],
       "slots": {
         "FR": [
-          "U (R U2' R') (U R U' R')"
+          "U R U2 R2 F R F'",
+          "U (R U2' R') (U R U' R')",
+          "d f R2 f' U f R' f'",
+          "R U' R' U R U' R' U R U R'"
         ],
         "FL": [
-          "U' L' U2' L U' L' U L"
+          "U' L' U2 L2 F' L' F",
+          "U' L' U2' L U' L' U L",
+          "L' U L U' L' U L U' L' U' L"
         ],
         "BR": [
-          "U' R' U2' R U' R' U R"
+          "U' R' U2' R U' R' U R",
+          "R' U R U' R' U R U' R' U' R"
         ],
         "BL": [
-          "U L U2' L' U L U' L'"
+          "U L U2' L' U L U' L'",
+          "L U' L' U L U' L' U L U L'"
         ]
       },
       "custom": false
@@ -538,20 +794,40 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #20",
       "group": "Edge & Corner in U",
       "algs": [
-        "U' (R U' R') (R' F R F') (R U' R')"
+        "U' F' U2 F U' F' U F",
+        "U' R U' R2 F R F' R U' R'",
+        "U' (R U' R') (R' F R F') (R U' R')",
+        "y' U' R' U2 R U' R' U R",
+        "y U' L' U2 L U' L' U L"
       ],
       "slots": {
         "FR": [
-          "U' (R U' R') (R' F R F') (R U' R')"
+          "U' F' U2 F U' F' U F",
+          "U' R U' R2 F R F' R U' R'",
+          "U' (R U' R') (R' F R F') (R U' R')",
+          "y' U' R' U2 R U' R' U R",
+          "y U' L' U2 L U' L' U L"
         ],
         "FL": [
-          "U L' U L L F' L' F L' U L"
+          "d R U2 R' U R U' R'",
+          "U L' U L2 F' L' F L' U L",
+          "U L' U L L F' L' F L' U L",
+          "y' U R U2 R' U R U' R'",
+          "y U L U2 L' U L U' L'"
         ],
         "BR": [
-          "U R' U R R B' R' B R' U R"
+          "U2 f R2 U R2 U' R f'",
+          "U R' F' U2 F R U R' U' R",
+          "U2 F' U' F R' U' R S R S'",
+          "U R' U R R B' R' B R' U R",
+          "y U R U2 R' U R U' R'"
         ],
         "BL": [
-          "U' L U' L' L' B L B' L U' L'"
+          "d' R' U2 R U' R' U R",
+          "U' L F U2 F' L' U' L U L'",
+          "U' L U L' U l U' l' U2 l U l'",
+          "U' L U' L' L' B L B' L U' L'",
+          "y U' R' U2 R U' R' U R"
         ]
       },
       "custom": false
@@ -562,19 +838,34 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #21",
       "group": "Edge & Corner in U",
       "algs": [
-        "U2' (R U R') (U R U' R')"
+        "R U' R' U2 R U R'",
+        "U2' (R U R') (U R U' R')",
+        "R B U2 B' R'",
+        "y' f R' f' U2 f R f'"
       ],
       "slots": {
         "FR": [
-          "U2' (R U R') (U R U' R')"
+          "R U' R' U2 R U R'",
+          "U2' (R U R') (U R U' R')",
+          "R B U2 B' R'",
+          "y' f R' f' U2 f R f'"
         ],
         "FL": [
-          "U2' L' U' L U' L' U L"
+          "r' U' F2 U r",
+          "L' U L U2 L' U' L",
+          "U2' L' U' L U' L' U L",
+          "U' L' U L U2 L' U L U' L' U L"
         ],
         "BR": [
-          "U2' R' U' R U' R' U R"
+          "R' F' U2 F R",
+          "R' U R U2 R' U' R",
+          "U2' R' U' R U' R' U R",
+          "U' R' U R U2 R' U R U' R' U R"
         ],
         "BL": [
+          "L F U2 F' L'",
+          "L U' L' U2 L U L'",
+          "l U' L' U2 L U l'",
           "U2' L U L' U L U' L'"
         ]
       },
@@ -586,25 +877,42 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #22",
       "group": "Edge & Corner in U",
       "algs": [
+        "F' L' U2 L F",
+        "r U' r' U2 r U r'",
         "U2 F' U' F U' F' U F",
-        "(y'U2)(R' U' R) (U' R' U R)"
+        "(y'U2)(R' U' R) (U' R' U R)",
+        "y U2 L' U' L U' L' U L"
       ],
       "slots": {
         "FR": [
+          "F' L' U2 L F",
+          "r U' r' U2 r U r'",
           "U2 F' U' F U' F' U F",
-          "(y'U2)(R' U' R) (U' R' U R)"
+          "(y'U2)(R' U' R) (U' R' U R)",
+          "y U2 L' U' L U' L' U L"
         ],
         "FL": [
+          "F R U2 R' F'",
+          "l' U l U2 l' U' l",
           "U2 F U F' U F U' F'",
+          "y L U' L' U2 L U L'",
           "y U2 L U L' U L U' L'"
         ],
         "BR": [
+          "r' U r U2 r' U' r",
+          "U f U R U' R f'",
+          "U2 R' U' R S R f' U' F",
           "U2 B U B' U B U' B'",
-          "y U2 R U R' U R U' R'"
+          "y U2 R U R' U R U' R'",
+          "y' U2 L U L' U L U' L'"
         ],
         "BL": [
+          "f' U' L2 U f",
+          "l U' l' U2 l U l'",
           "U2 B' U' B U' B' U B",
-          "y' U2 L' U' L U' L' U L"
+          "y R' U R U2 R' U' R",
+          "y' U2 L' U' L U' L' U L",
+          "y U2 R' U' R U' R' U R"
         ]
       },
       "custom": false
@@ -615,19 +923,34 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #23",
       "group": "Edge & Corner in U",
       "algs": [
-        "(U R U' R') (U' R U' R') (U R U' R')"
+        "U2 R2 U2 R' U' R U' R2",
+        "R U R' U2 R U R' U' R U R'",
+        "(U R U' R') (U' R U' R') (U R U' R')",
+        "R U' R2 D' R U2 R' D R"
       ],
       "slots": {
         "FR": [
-          "(U R U' R') (U' R U' R') (U R U' R')"
+          "U2 R2 U2 R' U' R U' R2",
+          "R U R' U2 R U R' U' R U R'",
+          "(U R U' R') (U' R U' R') (U R U' R')",
+          "R U' R2 D' R U2 R' D R"
         ],
         "FL": [
+          "U' F' r U r' U' L' U' L",
+          "F U' R U2 R' U R U2 R' F'",
+          "L' U L U L' U' L U2 L' U' L",
           "U' L' U L U L' U L U' L' U L"
         ],
         "BR": [
+          "U2 R2 U2 R U R' U R2",
+          "R U R' U R U2 R2 U2 R",
+          "R' U' R U2 R' U' R U R' U' R",
           "U' R' U R U R' U R U' R' U R"
         ],
         "BL": [
+          "U2 L2 U2 L' U' L U' L2",
+          "L' U' L U' L' U2 L2 U2 L'",
+          "L U L' U2 L U L' U' L U L'",
           "U L U' L' U' L U' L' U L U' L'"
         ]
       },
@@ -639,20 +962,37 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #24",
       "group": "Edge & Corner in U",
       "algs": [
-        "F (U R U' R') F' (R U' R')"
+        "F (U R U' R') F' (R U' R')",
+        "U F' L' U L F R U R'",
+        "U' R U R2 F R F' R U' R'",
+        "y' R' U' R U2 R' U' R U R' U' R"
       ],
       "slots": {
         "FR": [
-          "F (U R U' R') F' (R U' R')"
+          "F (U R U' R') F' (R U' R')",
+          "U F' L' U L F R U R'",
+          "U' R U R2 F R F' R U' R'",
+          "y' R' U' R U2 R' U' R U R' U' R"
         ],
         "FL": [
-          "F' U' L' U L F L' U L"
+          "F' U' L' U L F L' U L",
+          "U' F R U' R' F' L' U' L",
+          "U L' U' L2 F' L' F L' U L",
+          "F U' R U R' U R U2 R' F'"
         ],
         "BR": [
+          "U R' F R' F' R2 U' R' U R",
+          "R' F' U' F U2 R U' R' U' R",
+          "U R' U' F' U F R U' R' U R",
+          "U2 l' U' L U' L' U2 B' l",
           "B' U' R' U R B R' U R"
         ],
         "BL": [
-          "B U L U' L' B' L U' L'"
+          "U' L F' L F L2 U L U' L'",
+          "U2 F U R U' R' F' U2 L U' L'",
+          "U2 r U R' U R U2 B r'",
+          "B U L U' L' B' L U' L'",
+          "y U' R' U R U R' U R U' R' U R"
         ]
       },
       "custom": false
@@ -663,20 +1003,37 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #25",
       "group": "Corner in Slot",
       "algs": [
-        "U' (R' F R F') (R U R')"
+        "U' (R' F R F') (R U R')",
+        "R' F' R U R U' R' F",
+        "U' F' U F U R U' R'",
+        "l' U' l U l F' l' F"
       ],
       "slots": {
         "FR": [
-          "U' (R' F R F') (R U R')"
+          "U' (R' F R F') (R U R')",
+          "R' F' R U R U' R' F",
+          "U' F' U F U R U' R'",
+          "l' U' l U l F' l' F"
         ],
         "FL": [
-          "U L F' L' F L' U' L"
+          "U L F' L' F L' U' L",
+          "r U r' U' r' F r F'",
+          "U F L' U' L U L F' L'",
+          "U F r' F' r U r U' r'"
         ],
         "BR": [
+          "U f R f' U' R' U' R",
+          "U' R S2 R' U' R S2 R'",
+          "R U R U R U' R' U' R'",
+          "R' U R U R' U R U' R' U' R",
           "U R B' R' B R' U' R"
         ],
         "BL": [
-          "U' L' B L B' L U L'"
+          "U' f' L' f U L U L'",
+          "L' U' L' U' L' U L U L",
+          "L U' L' U' L U' L' U L U L'",
+          "U' L' B L B' L U L'",
+          "R D' R' U' R D R' L U L'"
         ]
       },
       "custom": false
@@ -687,19 +1044,36 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #26",
       "group": "Corner in Slot",
       "algs": [
-        "U (R U' R') (F R' F' R)"
+        "R S' R' U R S R'",
+        "U (R U' R') (F R' F' R)",
+        "U R U' R' U' F' U F",
+        "U R U R' U' y L' U' L"
       ],
       "slots": {
         "FR": [
-          "U (R U' R') (F R' F' R)"
+          "R S' R' U R S R'",
+          "U (R U' R') (F R' F' R)",
+          "U R U' R' U' F' U F",
+          "U R U R' U' y L' U' L"
         ],
         "FL": [
-          "U' L' U L F' L F L'"
+          "U' L' U L F' L F L'",
+          "U' L' U L F' r U r'",
+          "U' L' U L d R U' R'",
+          "U' L' U L y U L U' L'"
         ],
         "BR": [
+          "R' S' R U' R' S R",
+          "U' R' U M U' R U M'",
+          "d' R' F R F' R U R'",
+          "U' R' U R r' U' R U M'",
           "U' R' U R B' R B R'"
         ],
         "BL": [
+          "L S L' U L S' L'",
+          "F R2 u R u' R2 F'",
+          "R E' R' U R E R'",
+          "U' R u R' U R U' u' R'",
           "U L U' L' B L' B' L"
         ]
       },
@@ -711,13 +1085,20 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #27",
       "group": "Corner in Slot",
       "algs": [
-        "(R U' R') (U R U' R')"
+        "(R U' R') (U R U' R')",
+        "F' U' F U2 R U' R'",
+        "y' f R' f' U f R' f'",
+        "y' f R' f' r' U' R U M'"
       ],
       "slots": {
         "FR": [
-          "(R U' R') (U R U' R')"
+          "(R U' R') (U R U' R')",
+          "F' U' F U2 R U' R'",
+          "y' f R' f' U f R' f'",
+          "y' f R' f' r' U' R U M'"
         ],
         "FL": [
+          "L' U L2 F' L' F",
           "L' U L U' L' U L"
         ],
         "BR": [
@@ -736,24 +1117,39 @@ window.DEFAULT_FORMULAS = {
       "group": "Corner in Slot",
       "algs": [
         "F' U F U' F' U F",
-        "y' (R' U R) (U' R' U R)"
+        "R U R' U' F R' F' R",
+        "y' (R' U R) (U' R' U R)",
+        "y L' U L U' L' U L"
       ],
       "slots": {
         "FR": [
           "F' U F U' F' U F",
-          "y' (R' U R) (U' R' U R)"
+          "R U R' U' F R' F' R",
+          "y' (R' U R) (U' R' U R)",
+          "y L' U L U' L' U L"
         ],
         "FL": [
           "F U' F' U F U' F'",
-          "y L U' L' U L U' L'"
+          "U' F R U2 R' U F'",
+          "L' U' L U F' r U r'",
+          "L' U' L U F' L F L'",
+          "y L U' L' U L U' L'",
+          "y' R U' R' U R U' R'"
         ],
         "BR": [
+          "R' U2 R' F R F' R",
+          "R' U' R U f' U f R'",
+          "R' U' R U r' U' R U M'",
           "B U' B' U B U' B'",
           "y R U' R' U R U' R'"
         ],
         "BL": [
+          "L U2 L F' L' F L'",
+          "L U2 L' U f' L f",
+          "L U L' U' l U L' U' M'",
           "B' U B U' B' U B",
-          "y' L' U L U' L' U L"
+          "y' L' U L U' L' U L",
+          "y R' U R U' R' U R"
         ]
       },
       "custom": false
@@ -764,20 +1160,36 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #29",
       "group": "Corner in Slot",
       "algs": [
-        "(R' F R F') (U R U' R')"
+        "(R' F R F') (U R U' R')",
+        "R' F R F' R' F R F'",
+        "y L' U' L U L' U' L",
+        "y' R' U' R U R' U' R"
       ],
       "slots": {
         "FR": [
-          "(R' F R F') (U R U' R')"
+          "(R' F R F') (U R U' R')",
+          "R' F R F' R' F R F'",
+          "y L' U' L U L' U' L",
+          "y' R' U' R U R' U' R"
         ],
         "FL": [
-          "L F' L' F U' L' U L"
+          "U' F U' R U2 R' F'",
+          "L F' L' F U' L' U L",
+          "y' R U R' U' R U R'",
+          "y L U L' U' L U L'"
         ],
         "BR": [
-          "R B' R' B U' R' U R"
+          "f R f' U' f R f'",
+          "U2 R' U R f R f'",
+          "R B' R' B U' R' U R",
+          "y' L U L' U' L U L'",
+          "y R U R' U' R U R'"
         ],
         "BL": [
-          "L' B L B' U L U' L'"
+          "U2 L U' L' f' L' f",
+          "f' L' f U f' L' f",
+          "L' B L B' U L U' L'",
+          "y R' U' R U R' U' R"
         ]
       },
       "custom": false
@@ -788,20 +1200,32 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #30",
       "group": "Corner in Slot",
       "algs": [
-        "(R U R' U') (R U R')"
+        "(R U R' U') (R U R')",
+        "U' F R' F' R2 U R'",
+        "U2 F' U F R U R'",
+        "U' R U2 R' U2 R U R'"
       ],
       "slots": {
         "FR": [
-          "(R U R' U') (R U R')"
+          "(R U R' U') (R U R')",
+          "U' F R' F' R2 U R'",
+          "U2 F' U F R U R'",
+          "U' R U2 R' U2 R U R'"
         ],
         "FL": [
-          "L' U' L U L' U' L"
+          "L' U' L U L' U' L",
+          "U F' L F L2 U' L",
+          "U L' U2 L U2 L' U' L",
+          "F' L F L' F' L F L'"
         ],
         "BR": [
-          "R' U' R U R' U' R"
+          "R' U' R U R' U' R",
+          "U f' U f R2 U' R",
+          "U R' U2 R U2 R' U' R"
         ],
         "BL": [
-          "L U L' U' L U L'"
+          "L U L' U' L U L'",
+          "U' L U2 L' U2 L U L'"
         ]
       },
       "custom": false
@@ -812,23 +1236,40 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #31",
       "group": "Corner in Slot",
       "algs": [
+        "F' U F R U2 R'",
         "R' F R F' R U' R'",
-        "U' (R' F R F') (R U' R')"
+        "U' (R' F R F') (R U' R')",
+        "R U' R' U y' R' U R",
+        "R U' R' U y L' U L"
       ],
       "slots": {
         "FR": [
+          "F' U F R U2 R'",
           "R' F R F' R U' R'",
-          "U' (R' F R F') (R U' R')"
+          "U' (R' F R F') (R U' R')",
+          "R U' R' U y' R' U R",
+          "R U' R' U y L' U L"
         ],
         "FL": [
+          "L' U L F U2 F'",
           "L F' L' F L' U L",
-          "U L F' L' F L' U L"
+          "U L F' L' F L' U L",
+          "U' F' L F L' F U' F'",
+          "L' U L U' y L U' L'"
         ],
         "BR": [
+          "R' U R f R2 f'",
+          "R' U R' F R F' R",
+          "f R' f' U R' U R",
           "R B' R' B R' U R",
-          "U R B' R' B R' U R"
+          "U R B' R' B R' U R",
+          "R' U R y R U2 R'"
         ],
         "BL": [
+          "L U' L F' L' F L'",
+          "f' L f U' L U' L'",
+          "L U2 L' U' l U L' U' M'",
+          "B' U B L U2 L'",
           "L' B L B' L U' L'",
           "U' L' B L B' L U' L'"
         ]
@@ -841,20 +1282,35 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #32",
       "group": "Corner in Slot",
       "algs": [
+        "R2 U R2 U R2 U2 R2",
+        "U' F R' F' R U' R U R'",
+        "R U R' U' R U R' U' R U R'",
         "(U R U' R') (U R U' R') (U R U' R')"
       ],
       "slots": {
         "FR": [
+          "R2 U R2 U R2 U2 R2",
+          "U' F R' F' R U' R U R'",
+          "R U R' U' R U R' U' R U R'",
           "(U R U' R') (U R U' R') (U R U' R')"
         ],
         "FL": [
-          "U' L' U L U' L' U L U' L' U L"
+          "U2 F U' R U R' U F'",
+          "L' U' L U L' U' L U L' U' L",
+          "U' L' U L U' L' U L U' L' U L",
+          "U L' U L U' L' U2 L U L' U' L"
         ],
         "BR": [
+          "R2 U' R2 U' R2 U2 R2",
+          "U2 f R' U R U' R f'",
+          "R' U' R U R' U' R U R' U' R",
           "U' R' U R U' R' U R U' R' U R"
         ],
         "BL": [
-          "U L U' L' U L U' L' U L U' L'"
+          "L2 U L2 U L2 U2 L2",
+          "L U L' U' L U L' U' L U L'",
+          "U L U' L' U L U' L' U L U' L'",
+          "U' L U' L' U L U2 L' U' L U L'"
         ]
       },
       "custom": false
@@ -865,20 +1321,33 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #33",
       "group": "Edge in Slot",
       "algs": [
-        "U' R U' R' U2 R U' R'"
+        "U' R U' R' U2 R U' R'",
+        "U' R U' R' U' R U2 R'",
+        "R U R' U' R U' R' U R U' R'",
+        "y R' D R U' R' D' R"
       ],
       "slots": {
         "FR": [
-          "U' R U' R' U2 R U' R'"
+          "U' R U' R' U2 R U' R'",
+          "U' R U' R' U' R U2 R'",
+          "R U R' U' R U' R' U R U' R'",
+          "y R' D R U' R' D' R"
         ],
         "FL": [
-          "U L' U L U2 L' U L"
+          "U L' U L U2 L' U L",
+          "U L' U L U L' U2 L",
+          "L' U' L U L' U L U' L' U L"
         ],
         "BR": [
-          "U R' U R U2 R' U R"
+          "U f R2 U R2 U' f'",
+          "U R' U R U2 R' U R",
+          "U R' U R U R' U2 R",
+          "U R2 F R F' R U' R' U R"
         ],
         "BL": [
-          "U' L U' L' U2 L U' L'"
+          "U' L U' L' U2 L U' L'",
+          "U' L U' L' U' L U2 L'",
+          "D' R D R' U R D' R' D"
         ]
       },
       "custom": false
@@ -889,20 +1358,35 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #34",
       "group": "Edge in Slot",
       "algs": [
-        "U (R U R') U2' (R U R')"
+        "U (R U R') U2' (R U R')",
+        "U' R U2 R' U R U R'",
+        "U R' D' R U' R' D R",
+        "y U L' U L U2 L' U L"
       ],
       "slots": {
         "FR": [
-          "U (R U R') U2' (R U R')"
+          "U (R U R') U2' (R U R')",
+          "U' R U2 R' U R U R'",
+          "U R' D' R U' R' D R",
+          "y U L' U L U2 L' U L"
         ],
         "FL": [
-          "U' L' U' L U2' L' U' L"
+          "U' L' U' L U2' L' U' L",
+          "U L' U2 L U' L' U' L",
+          "R' D R U' R' D' R",
+          "U' L D L' U L D' L'"
         ],
         "BR": [
-          "U' R' U' R U2' R' U' R"
+          "U' R' U' R U2' R' U' R",
+          "U R' U2 R U' R' U' R",
+          "U' R D R' U R D' R'",
+          "U R D R' U' R D' R'"
         ],
         "BL": [
-          "U L U L' U2' L U L'"
+          "U L U L' U2' L U L'",
+          "U' L U2 L' U L U L'",
+          "U L' D' L U' L' D L",
+          "U2 R D' R' U' R D R'"
         ]
       },
       "custom": false
@@ -913,20 +1397,38 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #35",
       "group": "Edge in Slot",
       "algs": [
-        "U2' (R U R') (F R' F' R)"
+        "U2' (R U R') (F R' F' R)",
+        "U' R U R' U F' U' F",
+        "U' R U R' d R' U' R",
+        "U' R U R' U y' R' U' R"
       ],
       "slots": {
         "FR": [
-          "U2' (R U R') (F R' F' R)"
+          "U2' (R U R') (F R' F' R)",
+          "U' R U R' U F' U' F",
+          "U' R U R' d R' U' R",
+          "U' R U R' U y' R' U' R"
         ],
         "FL": [
-          "U2' L' U' L F' L F L'"
+          "U2' L' U' L F' L F L'",
+          "U2 L' U' L F' r U r'",
+          "U L' U' L d' L U L'",
+          "U L' U' L U' F U F'",
+          "U2 L' U L U F U F'"
         ],
         "BR": [
-          "U2' R' U' R B' R B R'"
+          "U R' U' R U' f R f'",
+          "U2 R' U' R U R' F' U' F R",
+          "U2' R' U' R B' R B R'",
+          "U R' U' R y U' R U R'",
+          "U R' U' R U' y R U R'"
         ],
         "BL": [
-          "U2' L U L' B L' B' L"
+          "U' L U L' U f' L' f",
+          "U2 L U M U L' U' M'",
+          "U2 L U L' U' L F U F' L'",
+          "U2' L U L' B L' B' L",
+          "L U L' y R' U' R U R' U' R"
         ]
       },
       "custom": false
@@ -937,20 +1439,37 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #36",
       "group": "Edge in Slot",
       "algs": [
-        "U( F' U' F U') (R U R')"
+        "U( F' U' F U') (R U R')",
+        "U2 R' F R F' U2 R U R'",
+        "R2 u R U R' U' u' R' U R'",
+        "R U R' U R U R' U' F' U' F"
       ],
       "slots": {
         "FR": [
-          "U( F' U' F U') (R U R')"
+          "U( F' U' F U') (R U R')",
+          "U2 R' F R F' U2 R U R'",
+          "R2 u R U R' U' u' R' U R'",
+          "R U R' U R U R' U' F' U' F"
         ],
         "FL": [
-          "U' F U F' U L' U' L"
+          "U' F U F' U L' U' L",
+          "U' F R' F R F' U F'",
+          "U2 F U F' U' L' U L",
+          "U2 L F' L' F U2 L' U' L"
         ],
         "BR": [
+          "U' f R f' U R' U' R",
+          "U2 f R f' U' R' U R",
+          "R' F R' F' R U R U' R' U' R",
+          "U' R' F' U F U' R U R' U' R",
           "U' B U B' U R' U' R"
         ],
         "BL": [
-          "U B' U' B U' L U L'"
+          "U f' L' f U' L U L'",
+          "U2 f' L' f U L U' L'",
+          "L F' L F L' U' L' U L U L'",
+          "U B' U' B U' L U L'",
+          "y U R' U' R U' f R f'"
         ]
       },
       "custom": false
@@ -961,23 +1480,43 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #37",
       "group": "Both in Slot",
       "algs": [
+        "R2 U2 F R2 F' U2 R' U R'",
         "R U' R' U F' U2' F U F' U2' F",
-        "(R U' R')(Uy') (R' U2' R) (U R' U2' R)"
+        "R U2 R' U R U2 R' U F' U' F",
+        "R' F R F' R U' R' U R U' R' U2 R U' R'",
+        "(R U' R')(Uy') (R' U2' R) (U R' U2' R)",
+        "R U R' U2 R U2 R' U y' R' U' R"
       ],
       "slots": {
         "FR": [
+          "R2 U2 F R2 F' U2 R' U R'",
           "R U' R' U F' U2' F U F' U2' F",
-          "(R U' R')(Uy') (R' U2' R) (U R' U2' R)"
+          "R U2 R' U R U2 R' U F' U' F",
+          "R' F R F' R U' R' U R U' R' U2 R U' R'",
+          "(R U' R')(Uy') (R' U2' R) (U R' U2' R)",
+          "R U R' U2 R U2 R' U y' R' U' R"
         ],
         "FL": [
+          "L2 U2 F' L2 F U2 L U' L",
           "L' U L U' F U2' F' U' F U2' F'",
-          "L' U L U' y L U2' L' U' L U2' L'"
+          "L' U2 L U' L' U2 L U' F U F'",
+          "R' F R L' U' L U' R' F R L' U' L",
+          "L' U L U' y L U2' L' U' L U2' L'",
+          "L' U' L U2 L' U2 L U' y' R U R'"
         ],
         "BR": [
+          "R' U R r U2 R2 U' R2 U' r'",
+          "R' U R f R U R2 U' R f'",
+          "R' U2 R U' R' U2 R U' f R f'",
+          "R' U' R U2 R' U2 R U' f R f'",
           "R' U R U' B U2' B' U' B U2' B'",
           "R' U R U' y R U2' R' U' R U2' R'"
         ],
         "BL": [
+          "L U' L' l' U2 L2 U L2 U l",
+          "f' L f U' L U2 L' U2 L U' L'",
+          "L U2 L' U L U2 L' U f' L' f",
+          "L' f U f' L' U2 L2 U L2 U L",
           "L U' L' U B' U2' B U B' U2' B",
           "L U' L' U y' L' U2' L U L' U2' L"
         ]
@@ -990,22 +1529,37 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #38",
       "group": "Both in Slot",
       "algs": [
+        "R2 U2 R' U' R U' R' U2 R'",
         "(R U' R' U') (R U R') (U2 R U' R')'",
-        "(R U' R' U') R U R' U2 (R U' R')"
+        "(R U' R' U') R U R' U2 (R U' R')",
+        "R U R' U' R U2 R' U' R U R'",
+        "R U' R' U' R U R' U' R U2 R'"
       ],
       "slots": {
         "FR": [
+          "R2 U2 R' U' R U' R' U2 R'",
           "(R U' R' U') (R U R') (U2 R U' R')'",
-          "(R U' R' U') R U R' U2 (R U' R')"
+          "(R U' R' U') R U R' U2 (R U' R')",
+          "R U R' U' R U2 R' U' R U R'",
+          "R U' R' U' R U R' U' R U2 R'"
         ],
         "FL": [
-          "L' U L U L' U' L U2 L' U L"
+          "F' L F L2 U2 L U L' U' L",
+          "F U2 R U' R' U R U2 R' F'",
+          "L' U L U L' U' L U2 L' U L",
+          "L' U' L U L' U2 L U L' U' L"
         ],
         "BR": [
-          "R' U R U R' U' R U2 R' U R"
+          "R2 U2 R U R' U R U2 R",
+          "f R2 U R' U' F R' f' U F'",
+          "R' U R U R' U' R U2 R' U R",
+          "R' U' R U R' U2 R U R' U' R"
         ],
         "BL": [
-          "L U' L' U' L U L' U2 L U' L'"
+          "L2 U2 L' U' L U' L' U2 L'",
+          "L U' L' U' L U L' U2 L U' L'",
+          "L U L' U' L U2 L' U' L U L'",
+          "L U' L' U' L U L' U' L U2 L'"
         ]
       },
       "custom": false
@@ -1016,20 +1570,34 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #39",
       "group": "Both in Slot",
       "algs": [
-        "(R U' R' U) (R U2' R') (U R U' R')"
+        "R U2 R U R' U R U2 R2",
+        "(R U' R' U) (R U2' R') (U R U' R')",
+        "R U R' U2 R U' R' U R U R'",
+        "R U2 R' U R U' R' U R U R'"
       ],
       "slots": {
         "FR": [
-          "(R U' R' U) (R U2' R') (U R U' R')"
+          "R U2 R U R' U R U2 R2",
+          "(R U' R' U) (R U2' R') (U R U' R')",
+          "R U R' U2 R U' R' U R U R'",
+          "R U2 R' U R U' R' U R U R'"
         ],
         "FL": [
+          "L' U2 L' U' L U' L' U2 L2",
+          "F R U2 R' U' R U R' U2 F'",
+          "F U' R U2 R' U' R U2 R' F'",
           "L' U L U' L' U2' L U' L' U L"
         ],
         "BR": [
-          "R' U R U' R' U2' R U' R' U R"
+          "R' U2 R' U' R U' R' U2 R2",
+          "R' U R U' R' U2' R U' R' U R",
+          "R' U' R U2 R' U R U' R' U' R"
         ],
         "BL": [
-          "L U' L' U L U2' L' U L U' L'"
+          "L U2 L U L' U L U2 L2",
+          "L U' L' U L U2' L' U L U' L'",
+          "L U L' U2 L U' L' U L U L'",
+          "L U2 L' U L U' L' U L U L'"
         ]
       },
       "custom": false
@@ -1040,23 +1608,43 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #40",
       "group": "Both in Slot",
       "algs": [
+        "F' L' U2 L F R U R'",
+        "r U' r' U2 r U r' R U R'",
         "R U' R' U F' U' F U' F' U' F",
-        "(R U' R')(Uy') (R' U' R U') (R' U' R)"
+        "R U' R' F R U R' U' F' R U' R'",
+        "(R U' R')(Uy') (R' U' R U') (R' U' R)",
+        "R U' R' U' R U' R' U y' R' U' R"
       ],
       "slots": {
         "FR": [
+          "F' L' U2 L F R U R'",
+          "r U' r' U2 r U r' R U R'",
           "R U' R' U F' U' F U' F' U' F",
-          "(R U' R')(Uy') (R' U' R U') (R' U' R)"
+          "R U' R' F R U R' U' F' R U' R'",
+          "(R U' R')(Uy') (R' U' R U') (R' U' R)",
+          "R U' R' U' R U' R' U y' R' U' R"
         ],
         "FL": [
+          "F R U2 R' F' L' U' L",
+          "l' U l U2 l' U' l L' U' L",
+          "R' F R U2 R' F' R L' U' L",
           "L' U L U' F U F' U F U F'",
-          "L' U L U' y L U L' U L U L'"
+          "L' U L U' y L U L' U L U L'",
+          "L' U L U L' U L U' y' R U R'"
         ],
         "BR": [
+          "R' U R' U' F' U F R2",
+          "r' U r U2 r' U' r R' U' R",
+          "f R' f' U2 R' U' R U' R' U R",
+          "f R' f' U2 R' U' R U2 R' U2 R",
           "R' U R U' B U B' U B U B'",
           "R' U R U' y R U R' U R U R'"
         ],
         "BL": [
+          "f' L f L F U2 F' L'",
+          "l U' l' U2 l U l' L U L'",
+          "f' L f U2 L U L' U L U' L'",
+          "f' L f U2 L U L' U2 L U2 L'",
           "L U' L' U B' U' B U' B' U' B",
           "L U' L' U y' L' U' L U' L' U' L"
         ]
@@ -1069,23 +1657,42 @@ window.DEFAULT_FORMULAS = {
       "name": "F2L #41",
       "group": "Both in Slot",
       "algs": [
+        "R U' R' F' L' U2 L F",
+        "R U' R' r U' r' U2 r U r'",
         "R U' R' U2 F' U' F U' F' U F",
-        "(R U' R')(U2y') (R' U' R U') (R' U R)"
+        "(R U' R')(U2y') (R' U' R U') (R' U R)",
+        "R U R' U' y M U' R' F R U M'",
+        "R U R' U' R U' R' U2 y' R' U' R"
       ],
       "slots": {
         "FR": [
+          "R U' R' F' L' U2 L F",
+          "R U' R' r U' r' U2 r U r'",
           "R U' R' U2 F' U' F U' F' U F",
-          "(R U' R')(U2y') (R' U' R U') (R' U R)"
+          "(R U' R')(U2y') (R' U' R U') (R' U R)",
+          "R U R' U' y M U' R' F R U M'",
+          "R U R' U' R U' R' U2 y' R' U' R"
         ],
         "FL": [
+          "L' U L F R U2 R' F'",
+          "L' U L l' U l U2 l' U' l",
+          "L' U L R' F R U2 R' F' R",
           "L' U L U2 F U F' U F U' F'",
           "L' U L U2 y L U L' U L U' L'"
         ],
         "BR": [
+          "R' F' U2 F R f R f'",
+          "R' U R f U R2 U' f'",
+          "R2 F' U' F U R U' R",
+          "R' U R r' U r U2 r' U' r",
           "R' U R U2 B U B' U B U' B'",
           "R' U R U2 y R U R' U R U' R'"
         ],
         "BL": [
+          "L2 F U F' U' L' U L'",
+          "L F U2 F' L' f' L' f",
+          "f' L f U' L U L' U L U L'",
+          "L U' L' d' U' R' U' R U' R' U R",
           "L U' L' U2 B' U' B U' B' U B",
           "L U' L' U2 y' L' U' L U' L' U L"
         ]
@@ -1100,10 +1707,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 1",
       "group": "Dot",
       "algs": [
-        "R U2' R2' F R F' U2 (R' F R F')",
-        "(R U2 R') (R' F R F') U2 (R' F R F')",
+        "R U2 R2 F R F' U2 R' F R F'",
         "y R U' R2 D' r U' r' D R2 U R'",
         "f R U R' U' R f' U' r' U' R U M'",
+        "L' U2 L2 F' L' F U2 L F' L' F",
+        "(R U2 R') (R' F R F') U2 (R' F R F')",
         "R' U' F R' F' R2 U R f' U' f"
       ],
       "custom": false
@@ -1114,11 +1722,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 2",
       "group": "Dot",
       "algs": [
-        "F (R U R' U') F' f (R U R' U') f'",
-        "F (R U R' U') S (R U R' U') f' 2",
         "y' R U' R2 D' r U r' D R2 U R'",
         "F R U R' U' S R U R' U' f'",
-        "y r U r' U2 R U2 R' U2 r U' r'"
+        "y r U r' U2 R U2 R' U2 r U' r'",
+        "F R U R' U' F' f R U R' U' f'"
       ],
       "custom": false
     },
@@ -1128,7 +1735,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 3",
       "group": "Dot",
       "algs": [
-        "y r U r' U2 R U2' R' U2 r U' r'"
+        "y' f R U R' U' f' U' F R U R' U' F'",
+        "y R' F2 R2 U2 R' F R U2 R2 F2 R",
+        "r' R2 U R' U r U2 r' U M'",
+        "M R U R' U r U2 r' U M'"
       ],
       "custom": false
     },
@@ -1138,12 +1748,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 4",
       "group": "Dot",
       "algs": [
-        "f (R U R' U') f' U F (R U R' U') F'",
-        "f (R U R' U') f' U F (R U R' U') F' 2",
-        "y' f (R U R' U') f' (U) F (R U R' U') F'",
         "y' R' F2 R2 U2 R' F' R U2 R2 F2 R",
+        "y' f R U R' U' f' U F R U R' U' F'",
         "R' F R F' U' S R' U' R U R S'",
-        "y F U R U' R' F' U' F R U R' U' F'"
+        "y F U R U' R' F' U' F R U R' U' F'",
+        "f (R U R' U') f' U F (R U R' U') F'"
       ],
       "custom": false
     },
@@ -1153,9 +1762,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 5",
       "group": "Square",
       "algs": [
-        "r' U2' R U R' U r",
+        "r' U2 R U R' U r",
         "y2 l' U2 L U L' U l",
         "y2 R' F2 r U r' F R",
+        "y2 R' F2 L F L' F R",
         "y2 R' F R' F' R2 y U' R U' R'"
       ],
       "custom": false
@@ -1166,7 +1776,7 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 6",
       "group": "Square",
       "algs": [
-        "r U2' R' U' R U' r'",
+        "r U2 R' U' R U' r'",
         "F U' R2 D R' U' R D' R2 U F'",
         "y2 l U2 L' U' L U' l'",
         "L F2 l' U' l F' L'",
@@ -1180,8 +1790,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 7",
       "group": "Lightning",
       "algs": [
-        "r U R' U R U2' r'",
+        "r U R' U R U2 r'",
+        "S' R U R' U R U2 R' U S",
         "L' U2 L U2 L F' L' F",
+        "y2 f R U R' U' f' y2 F R' F' r U R U' r'",
         "y2 l U L' U L U2 l'",
         "r U r' U R U' R' r U' r'",
         "L F R' F R F2 L'"
@@ -1194,9 +1806,9 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 8",
       "group": "Lightning",
       "algs": [
-        "R U2' R' U2 (R' F R F')",
+        "y2 r' U' R U' R' U2 r",
         "l' U' L U' L' U2 l",
-        "y2 r' (U' R U' R') U2 r",
+        "R U2 R' U2 R' F R F'",
         "R' F' r U' r' F2 R"
       ],
       "custom": false
@@ -1207,7 +1819,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 9",
       "group": "Fish",
       "algs": [
-        "y2 r' U' R U' R' U2' r"
+        "y R U R' U' R' F R2 U R' U' F'",
+        "R U2 R' U' S' R U' R' S",
+        "y' L' U' L U' L F' L' F L' U2 L",
+        "y2 F' U' F r U' r' U r U r'"
       ],
       "custom": false
     },
@@ -1217,10 +1832,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 10",
       "group": "Fish",
       "algs": [
-        "R U R' U (R' F R F') R U2' R'",
+        "R U R' U R' F R F' R U2 R'",
         "y F U F' R' F R U' R' F' R",
-        "y M' R' U2 R U R' U R U M",
         "y2 L' U' L U L F' L2 U' L U F",
+        "y M' R' U2 R U R' U R U M",
         "R U R' y R' F R U' R' F' R"
       ],
       "custom": false
@@ -1231,9 +1846,9 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 11",
       "group": "Lightning",
       "algs": [
-        "r' R2 U R' U R U2' R' U M'",
-        "M (R U R' U R U2 R') U M'",
+        "r' R2 U R' U R U2 R' U M'",
         "y2 r U R' U R' F R F' R U2 r'",
+        "M R U R' U R U2 R' U M'",
         "S R U R' U R U2 R' U2 S'",
         "y2 S' U2 R U R' U R U2 R' S",
         "U2 l' L2 U L' U L U2 L' U M"
@@ -1246,10 +1861,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 12",
       "group": "Lightning",
       "algs": [
-        "r R2' U' R U' R' U2 R U' r' R",
-        "y' M' (R' U' R U' R' U2 R) U' M",
+        "y' M' R' U' R U' R' U2 R U' M",
         "F R U R' U' F' U F R U R' U' F'",
         "y' S R' U' R U' R' U2 R U2 S'",
+        "y M L' U' L U' L' U2 L U' M'",
+        "r R2' U' R U' R' U2 R U' r' R",
         "U2 r R2' U' R U' R' U2 R U' M"
       ],
       "custom": false
@@ -1260,10 +1876,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 13",
       "group": "Knight",
       "algs": [
-        "F U R U2' R' U' R U R' F'",
-        "L F' L' U' L F L' F' U F",
-        "r U' r' U' r U r' F' U F",
+        "F U R U2 R' U' R U R' F'",
         "F U R U' R2 F' R U R U' R'",
+        "r U' r' U' r U r' F' U F",
+        "y2 f R U R2 U' R' U R U' f'",
+        "L F' L' U' L F L' F' U F",
         "r U' r' U' r U r' y L' U L"
       ],
       "custom": false
@@ -1276,8 +1893,9 @@ window.DEFAULT_FORMULAS = {
       "algs": [
         "R' F R U R' F' R F U' F'",
         "r U R' U' r' F R2 U R' U' F'",
-        "F' U' L' U L2 F L' U' L' U L",
-        "l' U l U l' U' l F U' F'"
+        "l' U l U l' U' l F U' F'",
+        "S R U R' U' R' F R2 U R' U' f'",
+        "F' U' L' U L2 F L' U' L' U L"
       ],
       "custom": false
     },
@@ -1288,10 +1906,10 @@ window.DEFAULT_FORMULAS = {
       "group": "Knight",
       "algs": [
         "r' U' r R' U' R U r' U r",
-        "y2 F (R U R' U') F' R' U2' R U R' U R",
         "y2 l' U' l L' U' L U l' U l",
+        "r' U' M' U' R U r' U r",
         "y2 R' F' R L' U' L U R' F R",
-        "r' U' M' U' R U r' U r"
+        "y2 F (R U R' U') F' R' U2' R U R' U R"
       ],
       "custom": false
     },
@@ -1301,7 +1919,7 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 16",
       "group": "Knight",
       "algs": [
-        "r U r' (R U R' U') r U' r'",
+        "r U r' R U R' U' r U' r'",
         "r U M U R' U' r U' r'",
         "y2 R' F R U R' U' F' R U' R' U2 R",
         "y2 l U l' L U L' U' l U' l'"
@@ -1314,7 +1932,7 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 17",
       "group": "Dot",
       "algs": [
-        "R U R' U (R' F R F') U2 (R' F R F')",
+        "R U R' U R' F R F' U2 R' F R F'",
         "y2 F R' F' R U S' R U' R' S",
         "y2 F R' F' R2 r' U R U' R' U' M'",
         "y' F' r U r' U' S r' F r S'",
@@ -1328,12 +1946,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 18",
       "group": "Dot",
       "algs": [
-        "R U2' R2' F R F' U2 M' U R U' r'",
-        "r U R' U R U2' r2' U' R U' R' U2' r",
-        "y (R U2 R') (R' F R F') U2 M' (U R U' r')",
         "y R U2 R2 F R F' U2 M' U R U' r'",
+        "r U R' U R U2 r2 U' R U' R' U2 r",
         "y F S' R U' R' S R U2 R' U' F'",
-        "R D r' U' r D' R' U' R2 F R F' R"
+        "R D r' U' r D' R' U' R2 F R F' R",
+        "R U2' R2' F R F' U2 M' U R U' r'",
+        "y (R U2 R') (R' F R F') U2 M' (U R U' r')"
       ],
       "custom": false
     },
@@ -1343,10 +1961,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 19",
       "group": "Dot",
       "algs": [
-        "r' R U (R U R' U') r R2' F R F'",
-        "M U (R U R' U') M' (R' F R F')",
         "y S' R U R' S U' R' F R F'",
-        "R' U2 F R U R' U' F2 U2 F R"
+        "M U R U R' U' M' R' F R F'",
+        "R' U2 F R U R' U' F2 U2 F R",
+        "r' R U R U R' U' r R2 F R F'"
       ],
       "custom": false
     },
@@ -1356,11 +1974,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 20",
       "group": "Dot",
       "algs": [
-        "r' R U (R U R' U') M2' U R U' r'",
-        "(r U R' U') M2' U R U' R' U' M'",
+        "r U R' U' M2 U R U' R' U' M'",
         "M' U2 M U2 M' U M U2 M' U2 M",
         "S' R U R' S U' M' U R U' r'",
         "S R' U' R U R U R U' R' S'",
+        "r' R U (R U R' U') M2' U R U' r'",
         "M' U M' U M' U M' U' M' U M' U M' U M'"
       ],
       "custom": false
@@ -1371,12 +1989,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 21",
       "group": "EO",
       "algs": [
-        "R U2' R' U' (R U R' U') R U' R'",
-        "F (R U R' U')x3 F'",
-        "(R U R' U) (R U' R' U) (R U2 R')",
+        "R U R' U R U' R' U R U2 R'",
         "y R U2 R' U' R U R' U' R U' R'",
         "y F R U R' U' R U R' U' R U R' U' F'",
-        "R' U' R U' R' U R U' R' U2 R"
+        "R' U' R U' R' U R U' R' U2 R",
+        "R U2' R' U' (R U R' U') R U' R'",
+        "F (R U R' U')x3 F'"
       ],
       "custom": false
     },
@@ -1386,10 +2004,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 22",
       "group": "EO",
       "algs": [
-        "R U2' R2' U' R2 U' R2' U2' R",
-        "R U2 (R2' U') (R2 U') (R2' U') U' R",
+        "R U2 R2 U' R2 U' R2 U2 R",
+        "f R U R' U' S' R U R' U' F'",
         "R' U2 R2 U R2 U R2 U2 R'",
-        "f R U R' U' S' R U R' U' F'"
+        "f R U R' U' f' F R U R' U' F'",
+        "R U2 (R2' U') (R2 U') (R2' U') U' R",
+        "R2 D' R U R' D R U R U' R' U R U R' U R"
       ],
       "custom": false
     },
@@ -1399,7 +2019,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 23",
       "group": "EO",
       "algs": [
-        "R2 D' R U R' D R U R U' R' U R U R' U R"
+        "R2 D R' U2 R D' R' U2 R'",
+        "y2 R2 D' R U2 R' D R U2 R",
+        "R U R' U R U2 R2 U' R U' R' U2 R",
+        "y R U R' U' R U' R' U2 R U' R' U2 R U R'"
       ],
       "custom": false
     },
@@ -1409,7 +2032,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 24",
       "group": "EO",
       "algs": [
-        "y2 R2' D' R U2 R' D R U2 R"
+        "r U R' U' r' F R F'",
+        "y2 R' F' r U R U' r' F",
+        "y R U R D R' U' R D' R2",
+        "y' x' R U R' D R U' R' D' x",
+        "y2 l' U' L U R U' r' F",
+        "L F R' F' L' F R F'"
       ],
       "custom": false
     },
@@ -1419,9 +2047,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 25",
       "group": "EO",
       "algs": [
-        "y2 R' F' r U R U' r' F",
-        "y2 l' U' L U R U' r' F",
-        "L F R' F' L' F R F'"
+        "R U2 R D R' U2 R D' R2",
+        "y F' r U R' U' r' F R",
+        "F R' F' r U R U' r'",
+        "x R' U R D' R' U' R D x'",
+        "y' (F R' F' r) U R U' r'"
       ],
       "custom": false
     },
@@ -1431,9 +2061,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 26",
       "group": "EO",
       "algs": [
-        "y' (F R' F' r) U R U' r'",
-        "y F' r U R' U' r' F R",
-        "F R' F' r U R U' r'"
+        "y R U2 R' U' R U' R'",
+        "R' U' R U' R' U2 R",
+        "y2 L' U' L U' L' U2 L",
+        "y2 L' U R U' L U R'"
       ],
       "custom": false
     },
@@ -1443,8 +2074,8 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 27",
       "group": "EO",
       "algs": [
-        "R U R' U R U2' R'",
-        "y' R' U2' R U R' U R",
+        "R U R' U R U2 R'",
+        "y' R' U2 R U R' U R",
         "y L' U2 L U L' U L",
         "y2 L U L' U L U2 L'"
       ],
@@ -1456,8 +2087,8 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 28",
       "group": "CO",
       "algs": [
-        "(r U R' U') r' R U R U' R'",
-        "(r U R' U') M (U R U' R')",
+        "r U R' U' M U R U' R'",
+        "r U R' U' r' R U R U' R'",
         "R' F R S R' F' R S'",
         "y2 M' U M U2 M' U M",
         "M U M' U2 M U M'"
@@ -1470,12 +2101,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 29",
       "group": "Awkward",
       "algs": [
-        "(R U R' U') R U' R' F' U' F R U R'",
-        "y2 R U2' R2' F R F' R U' R' U R U2' R'",
-        "y (R U R') U' (R U' R') (F' U' F) (R U R')",
         "r2 D' r U r' D r2 U' r' U' r",
+        "y R U R' U' R U' R' F' U' F R U R'",
         "y S' R U R' U' R' F R F' U S",
-        "M U R U R' U' R' F R F' M'"
+        "M U R U R' U' R' F R F' M'",
+        "(R U R' U') R U' R' F' U' F R U R'",
+        "y2 R U2' R2' F R F' R U' R' U R U2' R'"
       ],
       "custom": false
     },
@@ -1485,11 +2116,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 30",
       "group": "Awkward",
       "algs": [
-        "F U R U2 R' U' R U2 R' U' F'",
-        "y2 F U (R U2 R') U' (R U2 R') U' F'",
+        "y2 F U R U2 R' U' R U2 R' U' F'",
         "y' r' D' r U' r' D r2 U' r' U r U r'",
         "y2 F R' F R2 U' R' U' R U R' F2",
         "y S' R' U' R f R' U R U' F'",
+        "F U R U2 R' U' R U2 R' U' F'",
         "R2' U R' B' R U' R2' U l U l'",
         "R2 U R' B' R U' R2 U R B R'"
       ],
@@ -1501,7 +2132,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 31",
       "group": "P",
       "algs": [
-        "R U R' U R U' R' F' U' F U R U2' R'"
+        "R' U' F U R U' R' F' R",
+        "y S R U R' U' f' U' F",
+        "y2 S' L' U' L U L F' L' f",
+        "y' F R' F' R U R U R' U' R U' R'"
       ],
       "custom": false
     },
@@ -1511,9 +2145,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 32",
       "group": "P",
       "algs": [
-        "S (R U R' U') R' F R f'",
+        "S R U R' U' R' F R f'",
         "y2 L U F' U' L' U L F L'",
         "R U B' U' R' U R B R'",
+        "y' R' F R F' U' r U' r' U r U r'",
         "L d R' d' L' U L F L'",
         "y2 S R U R' U' R' F R f'"
       ],
@@ -1525,11 +2160,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 33",
       "group": "T",
       "algs": [
-        "(R U R' U')(R' F R F')",
-        "F R U' R' U R U R' F'",
+        "R U R' U' R' F R F'",
         "y2 L' U' L U L F' L' F",
         "y2 r' F' r U r U' r' F",
-        "R U R' F' U' F R U' R'"
+        "R U R' F' U' F R U' R'",
+        "F R U' R' U R U R' F'"
       ],
       "custom": false
     },
@@ -1539,12 +2174,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 34",
       "group": "C",
       "algs": [
-        "(R U R' U')(R' F R F') R' U2' R U R' U R",
-        "R U R2' U' R' F R U R U' F'",
-        "y2 R U R2 U' R' F (R U R U') F'",
         "y f R f' U' r' U' R U M'",
+        "y2 R U R2 U' R' F R U R U' F'",
         "F R U R' U' R' F' r U R U' r'",
-        "y2 R U R' U' B' R' F R F' B"
+        "y2 R U R' U' B' R' F R F' B",
+        "(R U R' U')(R' F R F') R' U2' R U R' U R",
+        "R U R2' U' R' F R U R U' F'"
       ],
       "custom": false
     },
@@ -1554,11 +2189,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 35",
       "group": "Fish",
       "algs": [
-        "R U2' R2' F R F' R U2' R'",
-        "(R U2 R') (R' F R F') (R U2 R')",
+        "R U2 R2 F R F' R U2 R'",
         "f R U R' U' f' R U R' U R U2 R'",
-        "y2 R2 F R F' R U2 R' U R U2 R' U' R",
+        "R U2 R' d' R' F R U' R' F' R",
         "y L' U2 L2 F' L' F L' U2 L",
+        "(R U2 R') (R' F R F') (R U2 R')",
+        "y2 R2 F R F' R U2 R' U R U2 R' U' R",
         "y' R' U2 R l U' R' U l' U2 R"
       ],
       "custom": false
@@ -1569,11 +2205,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 36",
       "group": "W",
       "algs": [
+        "y R U R2 F' U' F U R2 U2 R'",
+        "y2 L' U' L U' L' U L U L F' L' F",
+        "y2 R U R' F' R U R' U' R' F R U' R' F R F'",
+        "R U R' U' F' U2 F U R U R'",
         "L' U' L U' L' U L U (L F' L' F)",
         "y' R U R2' F' U' F U R2 U2' R'",
-        "y2 (L' U' L U') (L' U L U) (L F' L' F)",
-        "y R U R2 F' U' F U R2 U2 R'",
-        "y2 R U R' F' R U R' U' R' F R U' R' F R F'",
         "y2 R' F' U' F2 U R U' R' F' R"
       ],
       "custom": false
@@ -1584,9 +2221,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 37",
       "group": "Fish",
       "algs": [
-        "(F R' F' R)(U R U' R')",
+        "F R' F' R U R U' R'",
         "F R U' R' U' R U R' F'",
         "y F' r U r' U' r' F r",
+        "R F R2 F' R U R2 U' R2",
         "y2 r2 D' r U' r' D r U r",
         "R' F R F' U' F' U F"
       ],
@@ -1598,8 +2236,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 38",
       "group": "W",
       "algs": [
-        "R U R' U R U' R' U' (R' F R F')",
+        "R U R' U R U' R' U' R' F R F'",
         "y F R U' R' S U' R U R' f'",
+        "r U R' U' r' F R U R U' R' F'",
+        "y2 L U L' U L U' L' U' L' B L B'",
         "y2 L' U2 l' D' l U2 l' D l L",
         "R' U2 r' D' r U2 r' D R r",
         "y2 R' U2 r' D' r U2 r' D R r"
@@ -1612,12 +2252,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 39",
       "group": "Lightning",
       "algs": [
-        "L F' L' U' L U F U' L'",
-        "y2 R U R' F' U' F U R U2' R'",
-        "y L F' (L' U' L U) F U' L'",
         "y' f' r U r' U' r' F r S",
         "y' R U R' F' U' F U R U2 R'",
-        "y' f' L F L' U' L' U L S"
+        "y L F' L' U' L U F U' L'",
+        "y' f' L F L' U' L' U L S",
+        "L F' L' U' L U F U' L'",
+        "y2 R U R' F' U' F U R U2' R'"
       ],
       "custom": false
     },
@@ -1627,11 +2267,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 40",
       "group": "Lightning",
       "algs": [
-        "R' F (R U R' U') F' U R",
-        "y R' F (R U R' U') F' U R",
+        "y R' F R U R' U' F' U R",
         "y' f R' F' R U R U' R' S'",
         "R r D r' U r D' r' U' R'",
         "y' L' U' L F U F' U' L' U2 L",
+        "R' F (R U R' U') F' U R",
         "y R r D r' U r D' r' U' R'"
       ],
       "custom": false
@@ -1642,13 +2282,13 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 41",
       "group": "Awkward",
       "algs": [
-        "R U R' U R U2' R' F (R U R' U') F'",
-        "y R U R' U R U' R' U R U' R' U' (R' F R F')",
-        "y2 (R U R' U) (R U2 R') F (R U R' U') F'",
+        "y2 R U R' U R U2 R' F R U R' U' F'",
         "y2 F U R2 D R' U' R D' R2 F'",
         "y' S U' R' F' U' F U R S'",
-        "y2 R' F' U' F R S' R' U R S",
-        "R U' R' U2 R U y R U' R' U' F'"
+        "M U' F' L' U' L U F M'",
+        "R U R' U R U2' R' F (R U R' U') F'",
+        "y R U R' U R U' R' U R U' R' U' (R' F R F')",
+        "y2 R' F' U' F R S' R' U R S"
       ],
       "custom": false
     },
@@ -1658,9 +2298,9 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 42",
       "group": "Awkward",
       "algs": [
-        "R' U' R U' R' U2' R F (R U R' U') F'",
-        "y (R' F R F')(R' F R F')(R U R' U') R U R'",
+        "R' U' R U' R' U2 R F R U R' U' F'",
         "y F S' R U R' U' F' U S",
+        "y R' F R F' R' F R F' R U R' U' R U R'",
         "y R' U' F2 u' R U R' D R2 B",
         "L' U L U2 L' U' y' L' U L U F"
       ],
@@ -1672,10 +2312,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 43",
       "group": "P",
       "algs": [
-        "R' U' F' U F R",
-        "y R' U' (F' U F) R",
+        "y R' U' F' U F R",
         "y2 F' U' L' U L F",
         "f' L' U' L U f",
+        "B' U' R' U R B",
+        "R' U' F' U F R",
         "y' r' F' U' F U r"
       ],
       "custom": false
@@ -1686,12 +2327,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 44",
       "group": "P",
       "algs": [
-        "F U R U' R' F'",
-        "y2 f (R U R' U') f'",
-        "f (R U R' U') f'",
+        "f R U R' U' f'",
         "y2 F U R U' R' F'",
         "y R U B U' B' R'",
         "y' L U F U' F' L'",
+        "F U R U' R' F'",
+        "y2 f (R U R' U') f'",
         "R U2 R2 F R F' U' R U' R'"
       ],
       "custom": false
@@ -1702,7 +2343,7 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 45",
       "group": "T",
       "algs": [
-        "F (R U R' U') F'",
+        "F R U R' U' F'",
         "y R' F' U' F U R",
         "y2 f U R U' R' f'",
         "y2 F' L' U' L U F"
@@ -1715,7 +2356,7 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 46",
       "group": "C",
       "algs": [
-        "R' U' (R' F R F') U R",
+        "R' U' R' F R F' U R",
         "R' F' U' F R U' R' U2 R",
         "y F R U R' U' F' U' R U R' U R U2 R'",
         "l' U2 L2 F' L' F U L' U l",
@@ -1729,12 +2370,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 47",
       "group": "L",
       "algs": [
-        "(F R' F' R) U2 R U' R' U R U2' R'",
-        "y R' U' (R' F R F')(R' F R F') U R",
-        "F' (L' U' L U) (L' U' L U) F",
         "y' F R' F' R U2 R U' R' U R U2 R'",
+        "F' L' U' L U L' U' L U F",
         "R' U' R' F R F' R' F R F' U R",
-        "y' R' F' U' F U F' U' F U R"
+        "y' R' F' U' F U F' U' F U R",
+        "(F R' F' R) U2 R U' R' U R U2' R'",
+        "y R' U' (R' F R F')(R' F R F') U R"
       ],
       "custom": false
     },
@@ -1744,8 +2385,9 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 48",
       "group": "L",
       "algs": [
-        "F (R U R' U')(R U R' U') F'",
+        "F R U R' U' R U R' U' F'",
         "y2 f U R U' R' U R U' R' f'",
+        "F l F l' U' l F l' U' F'",
         "R U2 R' U' R U R' U2 R' F R F'",
         "F R' F' U2 R U R' U R2 U2 R'"
       ],
@@ -1757,7 +2399,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 49",
       "group": "L",
       "algs": [
-        "R U2' R' U' R U R' U2' (R' F R F')"
+        "y2 r U' r2 U r2 U r2 U' r",
+        "l U' l2 U l2 U l2 U' l",
+        "R B' R2 F R2 B R2 F' R",
+        "y2 R' F R' F' R2 U2 B' R B R'"
       ],
       "custom": false
     },
@@ -1767,7 +2412,7 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 50",
       "group": "L",
       "algs": [
-        "r' U r2 U' r2' U' r2 U r'",
+        "r' U r2 U' r2 U' r2 U r'",
         "y2 R' F R2 B' R2 F' R2 B R'",
         "y' R U2 R' U' R U' R' F R U R' U' F'",
         "y2 l' U l2 U' l2 U' l2 U l'",
@@ -1781,8 +2426,8 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 51",
       "group": "Line",
       "algs": [
-        "f (R U R' U')(R U R' U') f'",
         "y2 F U R U' R' U R U' R' F'",
+        "f R U R' U' R U R' U' f'",
         "y' R' U' R' F R F' R U' R' U2 R",
         "y r' F' U' F U F' U' F U r"
       ],
@@ -1794,7 +2439,10 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 52",
       "group": "Line",
       "algs": [
-        "y' R' U' (R' F R F') R U' R' U2 R"
+        "y2 R' F' U' F U' R U R' U R",
+        "R U R' U R U' B U' B' R'",
+        "R U R' U R d' R U' R' F'",
+        "R U R' U R U' y R U' R' F'"
       ],
       "custom": false
     },
@@ -1804,11 +2452,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 53",
       "group": "L",
       "algs": [
-        "r' U2' (R U R' U') R U R' U r",
-        "(r' U' R U') (R' U R U') (R' U2 r)",
-        "y2 l' U' L U' L' U L U' L' U2 l",
+        "r' U' R U' R' U R U' R' U2 r",
         "y r' U2 R U R' U' R U R' U r",
-        "y' l' U2 L U L' U' L U L' U l"
+        "y2 l' U' L U' L' U L U' L' U2 l",
+        "y' l' U2 L U L' U' L U L' U l",
+        "r' U2' (R U R' U') R U R' U r"
       ],
       "custom": false
     },
@@ -1818,11 +2466,11 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 54",
       "group": "L",
       "algs": [
-        "r U2' R' U' (R U R' U') R U' r'",
-        "(r U R' U) (R U' R' U) (R U2 r')",
+        "r U R' U R U' R' U R U2 r'",
         "y' r U2 R' U' R U R' U' R U' r'",
+        "y' r U r' R U R' U' R U R' U' r U' r'",
         "y2 l U L' U L U' L' U L U2 l'",
-        "y' r U r' R U R' U' R U R' U' r U' r'"
+        "r U2' R' U' (R U R' U') R U' r'"
       ],
       "custom": false
     },
@@ -1832,12 +2480,12 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 55",
       "group": "Line",
       "algs": [
-        "r U2' R' U' r' R2 U R' U' r U' r'",
-        "y r U2' R2' F R F' U2 (r' F R F')",
-        "R U2 R2 (U' R U' R') U2 (F R F')",
         "y R' F U R U' R2 F' R2 U R' U' R",
         "y R' F R U R U' R2 F' R2 U' R' U R U R'",
+        "R U2 R2 U' R U' R' U2 F R F'",
         "r U2 R2 F R F' U2 r' F R F'",
+        "r U2' R' U' r' R2 U R' U' r U' r'",
+        "y r U2' R2' F R F' U2 (r' F R F')",
         "R U' y R2 D R' U2 R D' R2 d R'"
       ],
       "custom": false
@@ -1849,10 +2497,10 @@ window.DEFAULT_FORMULAS = {
       "group": "Line",
       "algs": [
         "r U r' U R U' R' U R U' R' r U' r'",
-        "(R' F R F') U2 R U' R' U F' U2 F",
         "r U r' U R U' R' M' U R U2 r'",
         "F R U R' U' R F' r U R' U' r'",
-        "r' U' r U' R' U R U' R' U R r' U r"
+        "r' U' r U' R' U R U' R' U R r' U r",
+        "(R' F R F') U2 R U' R' U F' U2 F"
       ],
       "custom": false
     },
@@ -1862,7 +2510,7 @@ window.DEFAULT_FORMULAS = {
       "name": "OLL 57",
       "group": "CO",
       "algs": [
-        "(R U R' U') M' U R U' r'",
+        "R U R' U' M' U R U' r'",
         "y R U' R' S' R U R' S",
         "y R U R' S' R U' R' S",
         "R U R' U' R' r U R U' r'",

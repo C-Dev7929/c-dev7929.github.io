@@ -211,6 +211,10 @@
           }),
           stickerGeo: createRoundedStickerGeometry(0.82, 0.08),
           stickerMats,
+          dimMat: new THREE.MeshBasicMaterial({
+            color: 0x3f4b5e,
+            side: THREE.FrontSide,
+          }),
         };
       }
 
@@ -242,6 +246,7 @@
 
             cubie.position.set(x, y, z);
             cubie.userData.gridPos = new THREE.Vector3(x, y, z);
+            cubie.userData.homePos = { x, y, z };
             this.cubeRoot.add(cubie);
             this.cubies.push(cubie);
           }
@@ -407,6 +412,19 @@
 
         requestAnimationFrame(step);
       });
+    }
+
+    setF2LHighlight(enabled) {
+      if (!this._sharedAssets) return;
+      const { stickerMats, dimMat } = this._sharedAssets;
+      for (const c of this.cubies) {
+        const hp = c.userData.homePos;
+        const isIrrelevantLL = enabled && hp && hp.y === 1 && (hp.x !== 0 || hp.z !== 0);
+        for (const child of c.children) {
+          if (!child.userData || !child.userData.face) continue;
+          child.material = isIrrelevantLL ? dimMat : stickerMats[child.userData.face];
+        }
+      }
     }
 
     getTopLayerState() {
